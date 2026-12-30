@@ -1,0 +1,1224 @@
+{
+ "header": {
+  "title": "Event Details: bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+  "generated_time": "2026-12-29T07:42:26.89431661Z",
+  "url": "/affiliates/v1/racing/events/bb2eb5b2-bbac-4aec-8770-d9a589f47219?enc=json"
+ },
+ "params": {
+  "enc": "json",
+  "id": "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+  "present_overlay": false,
+  "with_big_bets": false,
+  "with_live_bets": false,
+  "with_money_tracker": false,
+  "with_biggest_bet": false,
+  "will_pays": false,
+  "with_tote_trends_data": false,
+  "bet_type_filter": "",
+  "bets_limit": 10
+ },
+ "data": {
+  "race": {
+   "event_id": "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+   "meeting_name": "Canberra",
+   "display_meeting_name": "Canberra",
+   "meeting_id": "90b5e99d-57b3-5356-9f13-4cbe1d031134",
+   "status": "Open",
+   "description": "Tab One Pool Hcp (Bm65)",
+   "advertised_start": 1798596480,
+   "actual_start": 1798596480,
+   "advertised_start_string": "2026-12-30 02:08:00 +0000 UTC",
+   "actual_start_string": "2026-12-30 02:08:00 +0000 UTC",
+   "race_number": 1,
+   "type": "T",
+   "start_type": "",
+   "country": "AUS",
+   "state": "ACT",
+   "distance": 2000,
+   "weather": "Fine",
+   "silk_base_url": "drr38safykj6s.cloudfront.net",
+   "track_condition": "Soft6",
+   "track_direction": "Right",
+   "silk_url": "https://cdn.prod.pricekinetics.com/silks/sprites/cerberus/betmakers-cmFjZToyMjE5NTY5_SPRITE_64x64.png",
+   "entrant_count": 10,
+   "positions_paid": 3,
+   "rail_position": "True. (Pent: 4.72)",
+   "group": "",
+   "prize_monies": {
+    "10th": 310,
+    "1st": 13000,
+    "2nd": 4100,
+    "3rd": 1800,
+    "4th": 780,
+    "5th": 550,
+    "6th": 310,
+    "7th": 310,
+    "8th": 310,
+    "9th": 310,
+    "total_value": 22000
+   },
+   "track_home_straight": 0
+  },
+  "runners": [
+   {
+    "entrant_id": "7b22537c-246e-406e-bf8d-52f04465dd40",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Midnight Luna",
+    "is_scratched": false,
+    "gear": "",
+    "odds": {
+     "fixed_win": 10,
+     "fixed_place": 2.7
+    },
+    "scratch_time": 0,
+    "barrier": 3,
+    "runner_number": 1,
+    "prize_money": "95030",
+    "age": 6,
+    "sex": "M",
+    "colour": "B",
+    "class_level": "",
+    "jockey": "Damon Budler",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "AUS",
+    "trainer_name": "Rob Potter",
+    "last_twenty_starts": "x61146x662",
+    "sire": "PANZER DIVISION (AUS)",
+    "dam": "JHULDI (AUS)",
+    "weight": {
+     "allocated": "61",
+     "total": "61"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 6,
+     "entrant_id": "7b22537c-246e-406e-bf8d-52f04465dd40",
+     "label": "Off Pace"
+    },
+    "form_indicators": null,
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 4,
+      "number_of_wins": 0,
+      "number_of_placings": 1,
+      "number_of_seconds": 0,
+      "number_of_thirds": 1
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 3,
+      "number_of_placings": 0,
+      "number_of_seconds": 4,
+      "number_of_thirds": 8
+     },
+     "trainer": {
+      "number_of_starts": 288,
+      "number_of_wins": 48,
+      "number_of_placings": 0,
+      "number_of_seconds": 48,
+      "number_of_thirds": 28
+     }
+    },
+    "trainer_location": "Canberra",
+    "meta": null,
+    "flucs": [
+     9.5,
+     10,
+     12,
+     10
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033782387Z",
+       "fluc": 9.5
+      },
+      {
+       "timestamp": "2026-12-28T06:57:52.230190604Z",
+       "fluc": 10
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.02819217Z",
+       "fluc": 12
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133733241Z",
+       "fluc": 10
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033782387Z",
+      "fluc": 9.5
+     },
+     "high": {
+      "timestamp": "2026-12-29T06:16:48.02819217Z",
+      "fluc": 12
+     },
+     "low": {
+      "timestamp": "2026-12-28T04:28:58.033782387Z",
+      "fluc": 9.5
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T06:57:52.230190604Z",
+      "fluc": 10
+     }
+    }
+   },
+   {
+    "entrant_id": "dea40c1e-52ae-4fe3-8e30-442b5769e84b",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Mediaro",
+    "is_scratched": false,
+    "gear": "Blinkers FIRST TIME [Blinkers]",
+    "odds": {
+     "fixed_win": 15,
+     "fixed_place": 3.5
+    },
+    "scratch_time": 0,
+    "barrier": 4,
+    "runner_number": 2,
+    "prize_money": "150405",
+    "age": 8,
+    "sex": "G",
+    "colour": "BR",
+    "class_level": "",
+    "jockey": "Pierre Boudvillain",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "AUS",
+    "trainer_name": "Matthew Smith",
+    "last_twenty_starts": "45x049x768",
+    "sire": "LONHRO (AUS)",
+    "dam": "MEDIATION (GB)",
+    "weight": {
+     "allocated": "60",
+     "total": "60"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 2,
+     "entrant_id": "dea40c1e-52ae-4fe3-8e30-442b5769e84b",
+     "label": "Backmarker"
+    },
+    "form_indicators": null,
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 0,
+      "number_of_wins": 0,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 0
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 5,
+      "number_of_placings": 0,
+      "number_of_seconds": 7,
+      "number_of_thirds": 8
+     },
+     "trainer": {
+      "number_of_starts": 34,
+      "number_of_wins": 5,
+      "number_of_placings": 0,
+      "number_of_seconds": 6,
+      "number_of_thirds": 8
+     }
+    },
+    "trainer_location": "Warwick Farm",
+    "meta": null,
+    "flucs": [
+     14,
+     15,
+     18,
+     15
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033894076Z",
+       "fluc": 14
+      },
+      {
+       "timestamp": "2026-12-28T04:39:42.085324541Z",
+       "fluc": 15
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.028222204Z",
+       "fluc": 18
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133728066Z",
+       "fluc": 15
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033894076Z",
+      "fluc": 14
+     },
+     "high": {
+      "timestamp": "2026-12-29T06:16:48.028222204Z",
+      "fluc": 18
+     },
+     "low": {
+      "timestamp": "2026-12-28T04:28:58.033894076Z",
+      "fluc": 14
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T04:39:42.085324541Z",
+      "fluc": 15
+     }
+    }
+   },
+   {
+    "entrant_id": "0bc190d2-b9be-488b-ab57-856126d246ab",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Gold Tracker",
+    "is_scratched": false,
+    "gear": "[Blinkers, Concussion Plates (Front)]",
+    "odds": {
+     "fixed_win": 12,
+     "fixed_place": 3
+    },
+    "scratch_time": 0,
+    "barrier": 1,
+    "runner_number": 3,
+    "prize_money": "212145",
+    "age": 7,
+    "sex": "G",
+    "colour": "CH",
+    "class_level": "",
+    "jockey": "Blaike Mcdougall",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "AUS",
+    "trainer_name": "Michael Travers",
+    "last_twenty_starts": "0938102963",
+    "sire": "XTRAVAGANT (NZ)",
+    "dam": "GRACEFULLY CHIC (AUS)",
+    "weight": {
+     "allocated": "59",
+     "total": "59"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 3,
+     "entrant_id": "0bc190d2-b9be-488b-ab57-856126d246ab",
+     "label": "Off Midfield"
+    },
+    "form_indicators": [
+     {
+      "name": "Quick Back Up",
+      "group": "Fitness",
+      "negative": false,
+      "priority": 480
+     }
+    ],
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 3,
+      "number_of_wins": 1,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 0
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 6,
+      "number_of_placings": 0,
+      "number_of_seconds": 4,
+      "number_of_thirds": 8
+     },
+     "trainer": {
+      "number_of_starts": 56,
+      "number_of_wins": 4,
+      "number_of_placings": 0,
+      "number_of_seconds": 3,
+      "number_of_thirds": 10
+     }
+    },
+    "trainer_location": "Wagga Wagga",
+    "meta": null,
+    "flucs": [
+     13,
+     12,
+     14,
+     12
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033782423Z",
+       "fluc": 13
+      },
+      {
+       "timestamp": "2026-12-28T04:39:32.283823956Z",
+       "fluc": 12
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.028199617Z",
+       "fluc": 14
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133740876Z",
+       "fluc": 12
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033782423Z",
+      "fluc": 13
+     },
+     "high": {
+      "timestamp": "2026-12-29T06:16:48.028199617Z",
+      "fluc": 14
+     },
+     "low": {
+      "timestamp": "2026-12-28T04:39:32.283823956Z",
+      "fluc": 12
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T04:39:32.283823956Z",
+      "fluc": 12
+     }
+    }
+   },
+   {
+    "entrant_id": "71a3ead2-8005-4628-9825-3959cb35a724",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Hard Grunt",
+    "is_scratched": false,
+    "gear": "[Blinkers, Blinkers (Near Side)]",
+    "odds": {
+     "fixed_win": 9,
+     "fixed_place": 2.6
+    },
+    "scratch_time": 0,
+    "barrier": 8,
+    "runner_number": 4,
+    "prize_money": "75670",
+    "age": 5,
+    "sex": "G",
+    "colour": "BR/BL",
+    "class_level": "",
+    "jockey": "Brodie Loy",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "AUS",
+    "trainer_name": "Gratz Vella",
+    "last_twenty_starts": "7597131821",
+    "sire": "GRUNT (NZ)",
+    "dam": "SO VITAL (NZ)",
+    "weight": {
+     "allocated": "59",
+     "total": "59"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 6,
+     "entrant_id": "71a3ead2-8005-4628-9825-3959cb35a724",
+     "label": "Off Pace"
+    },
+    "form_indicators": [
+     {
+      "name": "Trainer / Jockey Combo",
+      "group": "Jockey_Trainer",
+      "negative": false,
+      "priority": 140
+     }
+    ],
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 2,
+      "number_of_wins": 1,
+      "number_of_placings": 1,
+      "number_of_seconds": 1,
+      "number_of_thirds": 0
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 9,
+      "number_of_placings": 0,
+      "number_of_seconds": 5,
+      "number_of_thirds": 3
+     },
+     "trainer": {
+      "number_of_starts": 60,
+      "number_of_wins": 13,
+      "number_of_placings": 0,
+      "number_of_seconds": 10,
+      "number_of_thirds": 12
+     }
+    },
+    "trainer_location": "Canberra",
+    "meta": null,
+    "flucs": [
+     8.5,
+     9,
+     8.5,
+     9,
+     10,
+     9
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033813372Z",
+       "fluc": 8.5
+      },
+      {
+       "timestamp": "2026-12-28T06:57:51.482403683Z",
+       "fluc": 9
+      },
+      {
+       "timestamp": "2026-12-28T06:59:45.530038859Z",
+       "fluc": 8.5
+      },
+      {
+       "timestamp": "2026-12-28T22:57:56.589098777Z",
+       "fluc": 9
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.028209743Z",
+       "fluc": 10
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133868355Z",
+       "fluc": 9
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033813372Z",
+      "fluc": 8.5
+     },
+     "high": {
+      "timestamp": "2026-12-29T06:16:48.028209743Z",
+      "fluc": 10
+     },
+     "low": {
+      "timestamp": "2026-12-28T04:28:58.033813372Z",
+      "fluc": 8.5
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T06:59:45.530038859Z",
+      "fluc": 8.5
+     }
+    }
+   },
+   {
+    "entrant_id": "b0f9c307-6a5a-4ca4-acb3-29559d30ef63",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Pure Melody",
+    "is_scratched": false,
+    "gear": "[Cheekers]",
+    "odds": {
+     "fixed_win": 7,
+     "fixed_place": 2.2
+    },
+    "scratch_time": 0,
+    "barrier": 5,
+    "runner_number": 5,
+    "prize_money": "77585",
+    "age": 4,
+    "sex": "M",
+    "colour": "GR",
+    "class_level": "",
+    "jockey": "Rebecca Bronett Prag",
+    "apprentice_indicator": "A",
+    "allowance_weight": "0",
+    "country": "AUS",
+    "trainer_name": "Norm Gardner",
+    "last_twenty_starts": "54x4531130",
+    "sire": "MAURICE (JPN)",
+    "dam": "MINAMYA (FR)",
+    "weight": {
+     "allocated": "59",
+     "total": "59"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 2,
+     "entrant_id": "b0f9c307-6a5a-4ca4-acb3-29559d30ef63",
+     "label": "Backmarker"
+    },
+    "form_indicators": [
+     {
+      "name": "Track / Distance Specialist",
+      "group": "Track_Distance",
+      "negative": false,
+      "priority": 150
+     }
+    ],
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 6,
+      "number_of_wins": 2,
+      "number_of_placings": 2,
+      "number_of_seconds": 0,
+      "number_of_thirds": 2
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 6,
+      "number_of_placings": 0,
+      "number_of_seconds": 8,
+      "number_of_thirds": 3
+     },
+     "trainer": {
+      "number_of_starts": 84,
+      "number_of_wins": 10,
+      "number_of_placings": 0,
+      "number_of_seconds": 9,
+      "number_of_thirds": 11
+     }
+    },
+    "trainer_location": "Canberra",
+    "meta": null,
+    "flucs": [
+     7.5,
+     7,
+     8,
+     7
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033786739Z",
+       "fluc": 7.5
+      },
+      {
+       "timestamp": "2026-12-28T04:39:42.085325911Z",
+       "fluc": 7
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.028216864Z",
+       "fluc": 8
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133933458Z",
+       "fluc": 7
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033786739Z",
+      "fluc": 7.5
+     },
+     "high": {
+      "timestamp": "2026-12-29T06:16:48.028216864Z",
+      "fluc": 8
+     },
+     "low": {
+      "timestamp": "2026-12-28T04:39:42.085325911Z",
+      "fluc": 7
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T04:39:42.085325911Z",
+      "fluc": 7
+     }
+    }
+   },
+   {
+    "entrant_id": "edfb614c-a6b9-4f18-a87a-e3ef1b83e963",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Elivina",
+    "is_scratched": false,
+    "gear": "[Cross-over Nose Band]",
+    "odds": {
+     "fixed_win": 8,
+     "fixed_place": 2.4
+    },
+    "scratch_time": 0,
+    "barrier": 9,
+    "runner_number": 6,
+    "prize_money": "67500",
+    "age": 5,
+    "sex": "M",
+    "colour": "B",
+    "class_level": "",
+    "jockey": "Alysha Collett",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "AUS",
+    "trainer_name": "Kerry Parker",
+    "last_twenty_starts": "x27537x663",
+    "sire": "SAXON WARRIOR (JPN)",
+    "dam": "IDYLLIC MOOD (AUS)",
+    "weight": {
+     "allocated": "58.5",
+     "total": "58.5"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 5,
+     "entrant_id": "edfb614c-a6b9-4f18-a87a-e3ef1b83e963",
+     "label": "Midfield"
+    },
+    "form_indicators": null,
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 0,
+      "number_of_wins": 0,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 0
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 4,
+      "number_of_placings": 0,
+      "number_of_seconds": 3,
+      "number_of_thirds": 12
+     },
+     "trainer": {
+      "number_of_starts": 19,
+      "number_of_wins": 2,
+      "number_of_placings": 0,
+      "number_of_seconds": 1,
+      "number_of_thirds": 1
+     }
+    },
+    "trainer_location": "Kembla Grange",
+    "meta": null,
+    "flucs": [
+     8,
+     8.5,
+     9.5,
+     8
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033817646Z",
+       "fluc": 8
+      },
+      {
+       "timestamp": "2026-12-29T05:41:01.640585069Z",
+       "fluc": 8.5
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.028289387Z",
+       "fluc": 9.5
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133812627Z",
+       "fluc": 8
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033817646Z",
+      "fluc": 8
+     },
+     "high": {
+      "timestamp": "2026-12-29T06:16:48.028289387Z",
+      "fluc": 9.5
+     },
+     "low": {
+      "timestamp": "2026-12-28T04:28:58.033817646Z",
+      "fluc": 8
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T04:28:58.033817646Z",
+      "fluc": 8
+     }
+    }
+   },
+   {
+    "entrant_id": "dae5017a-3771-4d6f-9f80-f40719912587",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Canjustify",
+    "is_scratched": false,
+    "gear": "",
+    "odds": {
+     "fixed_win": 5.5,
+     "fixed_place": 1.9
+    },
+    "scratch_time": 0,
+    "barrier": 7,
+    "runner_number": 7,
+    "prize_money": "43425",
+    "age": 4,
+    "sex": "M",
+    "colour": "CH",
+    "class_level": "",
+    "jockey": "Louis-Philippe Beuzelin",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "AUS",
+    "trainer_name": "Richard Litt",
+    "last_twenty_starts": "7537216x26",
+    "sire": "JUSTIFY (USA)",
+    "dam": "CANDELARA (AUS)",
+    "weight": {
+     "allocated": "58",
+     "total": "58"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 3,
+     "entrant_id": "dae5017a-3771-4d6f-9f80-f40719912587",
+     "label": "Off Midfield"
+    },
+    "form_indicators": [
+     {
+      "name": "Jockey Flying",
+      "group": "Jockey",
+      "negative": false,
+      "priority": 160
+     }
+    ],
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 0,
+      "number_of_wins": 0,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 0
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 12,
+      "number_of_placings": 0,
+      "number_of_seconds": 10,
+      "number_of_thirds": 5
+     },
+     "trainer": {
+      "number_of_starts": 16,
+      "number_of_wins": 4,
+      "number_of_placings": 0,
+      "number_of_seconds": 4,
+      "number_of_thirds": 3
+     }
+    },
+    "trainer_location": "Warwick Farm",
+    "meta": null,
+    "flucs": [
+     5.5,
+     6,
+     5.5
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033801278Z",
+       "fluc": 5.5
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.028181288Z",
+       "fluc": 6
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133726129Z",
+       "fluc": 5.5
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033801278Z",
+      "fluc": 5.5
+     },
+     "high": {
+      "timestamp": "2026-12-29T06:16:48.028181288Z",
+      "fluc": 6
+     },
+     "low": {
+      "timestamp": "2026-12-29T06:16:49.133726129Z",
+      "fluc": 5.5
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T04:28:58.033801278Z",
+      "fluc": 5.5
+     }
+    }
+   },
+   {
+    "entrant_id": "5c4012bb-24f3-46b4-b945-d5fadd5e9d93",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Miss Defy",
+    "is_scratched": false,
+    "gear": "[Winkers]",
+    "odds": {
+     "fixed_win": 12,
+     "fixed_place": 3
+    },
+    "scratch_time": 0,
+    "barrier": 6,
+    "runner_number": 8,
+    "prize_money": "74020",
+    "age": 6,
+    "sex": "M",
+    "colour": "B",
+    "class_level": "",
+    "jockey": "Jean Van Overmeire",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "AUS",
+    "trainer_name": "Luke Pepper",
+    "last_twenty_starts": "7053427232",
+    "sire": "DEEP FIELD (AUS)",
+    "dam": "SHEZACRAFTSMAN (NZ)",
+    "weight": {
+     "allocated": "55.5",
+     "total": "55.5"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 4,
+     "entrant_id": "5c4012bb-24f3-46b4-b945-d5fadd5e9d93",
+     "label": "Midfield"
+    },
+    "form_indicators": null,
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 1,
+      "number_of_wins": 0,
+      "number_of_placings": 1,
+      "number_of_seconds": 1,
+      "number_of_thirds": 0
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 4,
+      "number_of_placings": 0,
+      "number_of_seconds": 7,
+      "number_of_thirds": 10
+     },
+     "trainer": {
+      "number_of_starts": 65,
+      "number_of_wins": 10,
+      "number_of_placings": 0,
+      "number_of_seconds": 11,
+      "number_of_thirds": 6
+     }
+    },
+    "trainer_location": "Canberra",
+    "meta": null,
+    "flucs": [
+     11,
+     12,
+     14,
+     12
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033787833Z",
+       "fluc": 11
+      },
+      {
+       "timestamp": "2026-12-28T04:49:24.429964275Z",
+       "fluc": 12
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.028184456Z",
+       "fluc": 14
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133894779Z",
+       "fluc": 12
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033787833Z",
+      "fluc": 11
+     },
+     "high": {
+      "timestamp": "2026-12-29T06:16:48.028184456Z",
+      "fluc": 14
+     },
+     "low": {
+      "timestamp": "2026-12-28T04:28:58.033787833Z",
+      "fluc": 11
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T04:49:24.429964275Z",
+      "fluc": 12
+     }
+    }
+   },
+   {
+    "entrant_id": "a2db9505-78e1-4372-b195-b797d3a978d5",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Not Inevitable",
+    "is_scratched": false,
+    "gear": "",
+    "odds": {
+     "fixed_win": 2.6,
+     "fixed_place": 1.35
+    },
+    "scratch_time": 0,
+    "barrier": 2,
+    "runner_number": 9,
+    "prize_money": "18300",
+    "age": 3,
+    "sex": "F",
+    "colour": "B",
+    "class_level": "",
+    "jockey": "Amy Mclucas",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "NZ",
+    "trainer_name": "John Sargent",
+    "last_twenty_starts": "8x61",
+    "sire": "PROISIR (AUS)",
+    "dam": "GOLDEN HIND (NZ)",
+    "weight": {
+     "allocated": "55",
+     "total": "55"
+    },
+    "favourite": true,
+    "mover": true,
+    "speedmap": {
+     "settling_lengths": 4,
+     "entrant_id": "a2db9505-78e1-4372-b195-b797d3a978d5",
+     "label": "Midfield"
+    },
+    "form_indicators": null,
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 1,
+      "number_of_wins": 1,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 0
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 50,
+      "number_of_wins": 5,
+      "number_of_placings": 0,
+      "number_of_seconds": 4,
+      "number_of_thirds": 5
+     },
+     "trainer": {
+      "number_of_starts": 5,
+      "number_of_wins": 1,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 1
+     }
+    },
+    "trainer_location": "Randwick",
+    "meta": null,
+    "flucs": [
+     2.7,
+     2.8,
+     2.7,
+     2.6,
+     2.7,
+     2.6
+    ],
+    "scr_time": null,
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T06:59:46.334658897Z",
+       "fluc": 2.7
+      },
+      {
+       "timestamp": "2026-12-28T10:12:22.781770062Z",
+       "fluc": 2.8
+      },
+      {
+       "timestamp": "2026-12-28T22:57:56.588962265Z",
+       "fluc": 2.7
+      },
+      {
+       "timestamp": "2026-12-29T05:41:01.640629406Z",
+       "fluc": 2.6
+      },
+      {
+       "timestamp": "2026-12-29T06:16:48.028185147Z",
+       "fluc": 2.7
+      },
+      {
+       "timestamp": "2026-12-29T06:16:49.133911289Z",
+       "fluc": 2.6
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033793022Z",
+      "fluc": 2.8
+     },
+     "high": {
+      "timestamp": "2026-12-28T06:57:51.482417923Z",
+      "fluc": 2.8
+     },
+     "low": {
+      "timestamp": "2026-12-29T05:41:01.640629406Z",
+      "fluc": 2.6
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T10:12:22.781770062Z",
+      "fluc": 2.8
+     }
+    }
+   },
+   {
+    "entrant_id": "46c52f19-a03b-4e19-9946-f1e20c3b2aff",
+    "market_name": "Final Field",
+    "primary_market": true,
+    "name": "Splendid Magnus",
+    "is_scratched": true,
+    "gear": "[Blinkers, Ear Muffs (Pre-Race Only)]",
+    "odds": {
+     "fixed_win": 51,
+     "fixed_place": 8
+    },
+    "scratch_time": 1798525007,
+    "barrier": 9,
+    "runner_number": 10,
+    "prize_money": "50010",
+    "age": 4,
+    "sex": "M",
+    "colour": "B",
+    "class_level": "",
+    "jockey": "Unknown",
+    "apprentice_indicator": "",
+    "allowance_weight": "",
+    "country": "AUS",
+    "trainer_name": "Natalie Jarvis",
+    "last_twenty_starts": "x088418734",
+    "sire": "MAGNUS (AUS)",
+    "dam": "SPLENDID THING (AUS)",
+    "weight": {
+     "allocated": "55",
+     "total": "55"
+    },
+    "favourite": false,
+    "mover": false,
+    "speedmap": {
+     "settling_lengths": 1,
+     "entrant_id": "46c52f19-a03b-4e19-9946-f1e20c3b2aff",
+     "label": "invalid settling lengths"
+    },
+    "form_indicators": null,
+    "past_performances": {
+     "jockey": {
+      "number_of_starts": 0,
+      "number_of_wins": 0,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 0
+     }
+    },
+    "jockey_past_performances": {
+     "last_50_starts": {
+      "number_of_starts": 0,
+      "number_of_wins": 0,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 0
+     },
+     "trainer": {
+      "number_of_starts": 0,
+      "number_of_wins": 0,
+      "number_of_placings": 0,
+      "number_of_seconds": 0,
+      "number_of_thirds": 0
+     }
+    },
+    "trainer_location": "Canberra",
+    "meta": null,
+    "flucs": [
+     51,
+     61,
+     51
+    ],
+    "scr_time": "2026-12-29T06:16:47Z",
+    "competitor_id": "",
+    "ride_guide_exists": false,
+    "flucs_with_timestamp": {
+     "last_six": [
+      {
+       "timestamp": "2026-12-28T04:28:58.033805786Z",
+       "fluc": 51
+      },
+      {
+       "timestamp": "2026-12-28T04:29:56.930280459Z",
+       "fluc": 61
+      },
+      {
+       "timestamp": "2026-12-28T04:39:32.283842733Z",
+       "fluc": 51
+      }
+     ],
+     "open": {
+      "timestamp": "2026-12-28T04:28:58.033805786Z",
+      "fluc": 51
+     },
+     "high": {
+      "timestamp": "2026-12-28T04:29:56.930280459Z",
+      "fluc": 61
+     },
+     "low": {
+      "timestamp": "2026-12-28T04:39:32.283842733Z",
+      "fluc": 51
+     },
+     "nine_am": {
+      "timestamp": "2026-12-28T04:39:32.283842733Z",
+      "fluc": 51
+     }
+    }
+   }
+  ],
+  "error": ""
+ }
+}

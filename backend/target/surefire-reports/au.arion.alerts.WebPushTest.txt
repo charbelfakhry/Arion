@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: au.arion.alerts.WebPushTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in au.arion.alerts.WebPushTest

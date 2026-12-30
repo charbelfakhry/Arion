@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0A101C">
+  <meta name="description" content="Arion: selections, live prices and speed maps for Australian racing.">
+  <title>Arion</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html,body{margin:0;height:100%;background:#0A101C;color:#E9EEF6;font:16px system-ui,sans-serif}
+    #loading{height:100%;display:grid;place-items:center}
+    #loading svg{width:56px;height:56px;animation:pulse 1.4s ease-in-out infinite}
+    @keyframes pulse{50%{opacity:.45}}
+    @media (prefers-reduced-motion:reduce){#loading svg{animation:none}}
+  </style>
+</head>
+<body>
+  <div id="loading" role="status" aria-label="Loading Arion">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 86C14 34 34 14 86 14" fill="none" stroke="#34D399" stroke-width="11" stroke-linecap="round"/><path d="M38 86C38 52 52 38 86 38" fill="none" stroke="#E9EEF6" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><circle cx="86" cy="86" r="10" fill="#FFB648"/></svg>
+  </div>
+  <script src="loading.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+[
+{
+"from": 800,
+"to": 849,
+"compareFrom": 800,
+"compareTo": 900
+},
+{
+"from": 850,
+"to": 859,
+"compareFrom": 800,
+"compareTo": 900
+},
+{
+"from": 860,
+"to": 899,
+"compareFrom": 800,
+"compareTo": 900
+},
+{
+"from": 900,
+"to": 919,
+"compareFrom": 800,
+"compareTo": 1000
+},
+{
+"from": 920,
+"to": 949,
+"compareFrom": 850,
+"compareTo": 1000
+},
+{
+"from": 950,
+"to": 959,
+"compareFrom": 900,
+"compareTo": 1050
+},
+{
+"from": 960,
+"to": 979,
+"compareFrom": 900,
+"compareTo": 1050
+},
+{
+"from": 980,
+"to": 999,
+"compareFrom": 950,
+"compareTo": 1050
+},
+{
+"from": 1000,
+"to": 1006,
+"compareFrom": 950,
+"compareTo": 1100
+},
+{
+"from": 1007,
+"to": 1009,
+"compareFrom": 950,
+"compareTo": 1100
+},
+{
+"from": 1010,
+"to": 1019,
+"compareFrom": 950,
+"compareTo": 1100
+},
+{
+"from": 1020,
+"to": 1024,
+"compareFrom": 950,
+"compareTo": 1100
+},
+{
+"from": 1025,
+"to": 1029,
+"compareFrom": 950,
+"compareTo": 1100
+},
+{
+"from": 1030,
+"to": 1049,
+"compareFrom": 950,
+"compareTo": 1150
+},
+{
+"from": 1050,
+"to": 1059,
+"compareFrom": 950,
+"compareTo": 1150
+},
+{
+"from": 1060,
+"to": 1079,
+"compareFrom": 960,
+"compareTo": 1150
+},
+{
+"from": 1080,
+"to": 1099,
+"compareFrom": 1000,
+"compareTo": 1200
+},
+{
+"from": 1100,
+"to": 1106,
+"compareFrom": 1000,
+"compareTo": 1200
+},
+{
+"from": 1107,
+"to": 1109,
+"compareFrom": 1000,
+"compareTo": 1200
+},
+{
+"from": 1110,
+"to": 1149,
+"compareFrom": 1000,
+"compareTo": 1200
+},
+{
+"from": 1150,
+"to": 1169,
+"compareFrom": 1100,
+"compareTo": 1250
+},
+{
+"from": 1170,
+"to": 1174,
+"compareFrom": 1100,
+"compareTo": 1300
+},
+{
+"from": 1175,
+"to": 1179,
+"compareFrom": 1100,
+"compareTo": 1300
+},
+{
+"from": 1180,
+"to": 1199,
+"compareFrom": 1100,
+"compareTo": 1300
+},
+{
+"from": 1200,
+"to": 1204,
+"compareFrom": 1100,
+"compareTo": 1300
+},
+{
+"from": 1205,
+"to": 1211,
+"compareFrom": 1100,
+"compareTo": 1300
+},
+{
+"from": 1212,
+"to": 1219,
+"compareFrom": 1100,
+"compareTo": 1300
+},
+{
+"from": 1220,
+"to": 1224,
+"compareFrom": 1100,
+"compareTo": 1300
+},
+{
+"from": 1225,
+"to": 1249,
+"compareFrom": 1100,
+"compareTo": 1300
+},
+{
+"from": 1250,
+"to": 1279,
+"compareFrom": 1150,
+"compareTo": 1350
+},
+{
+"from": 1280,
+"to": 1299,
+"compareFrom": 1200,
+"compareTo": 1400
+},
+{
+"from": 1300,
+"to": 1309,
+"compareFrom": 1200,
+"compareTo": 1400
+},
+{
+"from": 1310,
+"to": 1349,
+"compareFrom": 1200,
+"compareTo": 1400
+},
+{
+"from": 1350,
+"to": 1379,
+"compareFrom": 1250,
+"compareTo": 1450
+},
+{
+"from": 1380,
+"to": 1399,
+"compareFrom": 1300,
+"compareTo": 1550
+},
+{
+"from": 1400,
+"to": 1413,
+"compareFrom": 1300,
+"compareTo": 1550
+},
+{
+"from": 1414,
+"to": 1424,
+"compareFrom": 1300,
+"compareTo": 1550
+},
+{
+"from": 1425,
+"to": 1429,
+"compareFrom": 1300,
+"compareTo": 1550
+},
+{
+"from": 1430,
+"to": 1449,
+"compareFrom": 1300,
+"compareTo": 1550
+},
+{
+"from": 1450,
+"to": 1459,
+"compareFrom": 1350,
+"compareTo": 1666
+},
+{
+"from": 1460,
+"to": 1499,
+"compareFrom": 1350,
+"compareTo": 1666
+},
+{
+"from": 1500,
+"to": 1515,
+"compareFrom": 1400,
+"compareTo": 1666
+},
+{
+"from": 1516,
+"to": 1523,
+"compareFrom": 1400,
+"compareTo": 1666
+},
+{
+"from": 1524,
+"to": 1532,
+"compareFrom": 1400,
+"compareTo": 1666
+},
+{
+"from": 1533,
+"to": 1549,
+"compareFrom": 1400,
+"compareTo": 1666
+},
+{
+"from": 1550,
+"to": 1599,
+"compareFrom": 1400,
+"compareTo": 1666
+},
+{
+"from": 1600,
+"to": 1613,
+"compareFrom": 1500,
+"compareTo": 1800
+},
+{
+"from": 1614,
+"to": 1614,
+"compareFrom": 1500,
+"compareTo": 1800
+},
+{
+"from": 1615,
+"to": 1619,
+"compareFrom": 1500,
+"compareTo": 1800
+},
+{
+"from": 1620,
+"to": 1624,
+"compareFrom": 1500,
+"compareTo": 1800
+},
+{
+"from": 1625,
+"to": 1629,
+"compareFrom": 1500,
+"compareTo": 1800
+},
+{
+"from": 1630,
+"to": 1639,
+"compareFrom": 1500,
+"compareTo": 1800
+},
+{
+"from": 1640,
+"to": 1649,
+"compareFrom": 1500,
+"compareTo": 1800
+},
+{
+"from": 1650,
+"to": 1665,
+"compareFrom": 1550,
+"compareTo": 1800
+},
+{
+"from": 1666,
+"to": 1674,
+"compareFrom": 1550,
+"compareTo": 1800
+},
+{
+"from": 1675,
+"to": 1679,
+"compareFrom": 1550,
+"compareTo": 1800
+},
+{
+"from": 1680,
+"to": 1699,
+"compareFrom": 1550,
+"compareTo": 1800
+},
+{
+"from": 1700,
+"to": 1749,
+"compareFrom": 1600,
+"compareTo": 1900
+},
+{
+"from": 1750,
+"to": 1759,
+"compareFrom": 1600,
+"compareTo": 1900
+},
+{
+"from": 1760,
+"to": 1779,
+"compareFrom": 1600,
+"compareTo": 1900
+},
+{
+"from": 1780,
+"to": 1799,
+"compareFrom": 1600,
+"compareTo": 1900
+},
+{
+"from": 1800,
+"to": 1849,
+"compareFrom": 1700,
+"compareTo": 2000
+},
+{
+"from": 1850,
+"to": 1874,
+"compareFrom": 1700,
+"compareTo": 2000
+},
+{
+"from": 1875,
+"to": 1879,
+"compareFrom": 1700,
+"compareTo": 2000
+},
+{
+"from": 1880,
+"to": 1899,
+"compareFrom": 1700,
+"compareTo": 2000
+},
+{
+"from": 1900,
+"to": 1929,
+"compareFrom": 1800,
+"compareTo": 2200
+},
+{
+"from": 1930,
+"to": 1949,
+"compareFrom": 1800,
+"compareTo": 2200
+},
+{
+"from": 1950,
+"to": 1959,
+"compareFrom": 1800,
+"compareTo": 2200
+},
+{
+"from": 1960,
+"to": 1999,
+"compareFrom": 1800,
+"compareTo": 2200
+},
+{
+"from": 2000,
+"to": 2009,
+"compareFrom": 1800,
+"compareTo": 2300
+},
+{
+"from": 2010,
+"to": 2019,
+"compareFrom": 1800,
+"compareTo": 2300
+},
+{
+"from": 2020,
+"to": 2024,
+"compareFrom": 1800,
+"compareTo": 2300
+},
+{
+"from": 2025,
+"to": 2039,
+"compareFrom": 1800,
+"compareTo": 2300
+},
+{
+"from": 2040,
+"to": 2049,
+"compareFrom": 1800,
+"compareTo": 2300
+},
+{
+"from": 2050,
+"to": 2079,
+"compareFrom": 1800,
+"compareTo": 2300
+},
+{
+"from": 2080,
+"to": 2099,
+"compareFrom": 1800,
+"compareTo": 2300
+},
+{
+"from": 2100,
+"to": 2119,
+"compareFrom": 1900,
+"compareTo": 2500
+},
+{
+"from": 2120,
+"to": 2149,
+"compareFrom": 1900,
+"compareTo": 2500
+},
+{
+"from": 2150,
+"to": 2199,
+"compareFrom": 1900,
+"compareTo": 2500
+},
+{
+"from": 2200,
+"to": 2249,
+"compareFrom": 1900,
+"compareTo": 2500
+},
+{
+"from": 2250,
+"to": 2259,
+"compareFrom": 1900,
+"compareTo": 2500
+},
+{
+"from": 2260,
+"to": 2299,
+"compareFrom": 1900,
+"compareTo": 2500
+},
+{
+"from": 2300,
+"to": 2359,
+"compareFrom": 2100,
+"compareTo": 2700
+},
+{
+"from": 2360,
+"to": 2399,
+"compareFrom": 2100,
+"compareTo": 2700
+},
+{
+"from": 2400,
+"to": 2499,
+"compareFrom": 2100,
+"compareTo": 2700
+},
+{
+"from": 2500,
+"to": 2599,
+"compareFrom": 2300,
+"compareTo": 3200
+},
+{
+"from": 2600,
+"to": 2699,
+"compareFrom": 2300,
+"compareTo": 3200
+},
+{
+"from": 2700,
+"to": 2799,
+"compareFrom": 2300,
+"compareTo": 3200
+},
+{
+"from": 2800,
+"to": 2899,
+"compareFrom": 2300,
+"compareTo": 3200
+},
+{
+"from": 2900,
+"to": 2999,
+"compareFrom": 2300,
+"compareTo": 3200
+},
+{
+"from": 3000,
+"to": 3099,
+"compareFrom": 2500,
+"compareTo": 5000
+},
+{
+"from": 3100,
+"to": 3199,
+"compareFrom": 2500,
+"compareTo": 5000
+},
+{
+"from": 3200,
+"to": 3339,
+"compareFrom": 2500,
+"compareTo": 5000
+},
+{
+"from": 3340,
+"to": 4999,
+"compareFrom": 2500,
+"compareTo": 5000
+}
+]

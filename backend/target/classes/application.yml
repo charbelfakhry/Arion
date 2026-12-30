@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: arion
+  datasource:
+    url: ${ARION_DB_URL}
+    username: ${ARION_DB_USER}
+    password: ${ARION_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+  jdbc:
+    template:
+      query-timeout: 5s
+  session:
+    timeout: 14d
+    jdbc:
+      table-name: arion.spring_session
+      initialize-schema: never
+      cleanup-cron: "0 */5 * * * *"
+  task:
+    scheduling:
+      pool:
+        size: 3
+  mvc:
+    problemdetails:
+      enabled: true
+  web:
+    resources:
+      # The web app: revalidate every file (a cheap 304 by Last-Modified), so a deploy is
+      # picked up on the next load and never mixes old and new scripts.
+      cache:
+        cachecontrol:
+          no-cache: true
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+server:
+  address: ${ARION_BIND:127.0.0.1}
+  port: ${ARION_PORT:8180}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+  compression:
+    enabled: true
+    # Not text/event-stream: the live stream must flush each event as it is written.
+    mime-types: text/html,text/css,text/plain,text/javascript,application/javascript,application/json,application/wasm,application/manifest+json,image/svg+xml
+  # Behind a TLS proxy set ARION_FORWARD_HEADERS=native so client addresses (login throttling) and
+  # the scheme are the real ones, and ARION_SECURE_COOKIES=true.
+  forward-headers-strategy: ${ARION_FORWARD_HEADERS:none}
+  servlet:
+    session:
+      cookie:
+        name: arion_session
+        http-only: true
+        same-site: lax
+        secure: ${ARION_SECURE_COOKIES:false}
+arion:
+  accounts:
+    open-registration: ${ARION_OPEN_REGISTRATION:true}
+  feed:
+    api: ${ARION_LADBROKES_API:https://api-affiliates.ladbrokes.com.au/affiliates/v1}
+    form: ${ARION_FORM_URL:https://ladbrokesform.com.au}
+    key: ${ARION_LADBROKES_KEY:}
+    form-enabled: ${ARION_FORM_SCRAPE:true}
+    requests-per-second: ${ARION_FEED_RATE:4}
+    log-retention-days: 30
+  jobs:
+    enabled: ${ARION_JOBS:true}
+    selection-lead-minutes: 60
+    daily-cron: "0 0 5 * * *"
+  backfill:
+    days: ${ARION_BACKFILL_DAYS:0}
+  events:
+    enabled: ${ARION_EVENTS:true}
+    retention-days: 14
+  push:
+    # VAPID keys (unpadded base64url P-256). Both empty turns web push off.
+    public-key: ${ARION_VAPID_PUBLIC:}
+    private-key: ${ARION_VAPID_PRIVATE:}
+    subject: ${ARION_VAPID_SUBJECT:}
+  billing:
+    # Stripe. All three of the key, price and webhook secret turn billing (and the paywall on
+    # selections) on; with any missing, every feature is free.
+    secret-key: ${ARION_STRIPE_SECRET_KEY:}
+    price: ${ARION_STRIPE_PRICE:}
+    webhook-secret: ${ARION_STRIPE_WEBHOOK_SECRET:}
+    # Where clients reach Arion: Checkout and the billing portal send them back here.
+    public-url: ${ARION_PUBLIC_URL:http://127.0.0.1:8180}
+  ml:
+    url: ${ARION_ML_URL:}
+    token: ${ARION_ML_TOKEN:}
+    weight: 0.35
