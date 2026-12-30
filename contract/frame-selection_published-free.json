@@ -1,0 +1,16 @@
+{
+  "event" : "selection_published",
+  "data" : {
+    "id" : 11,
+    "kind" : "selection_published",
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "runnerId" : null,
+    "at" : "2026-12-30T15:05:39.960563Z",
+    "data" : {
+      "selectionId" : 1,
+      "kind" : "top",
+      "confidence" : "medium",
+      "locked" : true
+    }
+  }
+}

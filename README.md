@@ -7,7 +7,8 @@ Arion is a race-analysis product for Australian thoroughbred racing. It loads ca
 | `backend/` | Spring Boot 4.1 (Java 17), PostgreSQL with Flyway, plain JDBC |
 | `frontend/` | Flutter Web with Riverpod: the "Night Meet" client |
 | `ml/` | Python race model: training and scoring service |
-| `scripts/local.sh` | Local stack: `dev`, `test`, `check`, `backfill`, `train` |
+| `contract/` | Real API responses that both the backend and the app test against |
+| `scripts/local.sh` | Local stack: `dev`, `test`, `check`, `backfill`, `train`, `contract` |
 
 The design, with diagrams of the data flow, engine, events, schema and security, is in [docs/architecture.md](docs/architecture.md).
 

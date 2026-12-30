@@ -2,28 +2,14 @@ package au.arion.billing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import au.arion.FakeStripe;
+import au.arion.TestClient;
 import au.arion.TestDatabase;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
-import java.net.CookieManager;
-import java.net.CookiePolicy;
-import java.net.HttpCookie;
-import java.net.InetSocketAddress;
-import java.net.URI;
-import java.net.URLDecoder;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.MethodOrderer;
@@ -55,12 +41,21 @@ class BillingApiTest {
     static final String PASSWORD = "correct horse battery";
     static final FakeStripe stripe = new FakeStripe();
     static TestDatabase db;
-    static final Client client = new Client();
+    TestClient client;
 
     @Value("${local.server.port}")
     int port;
 
     @Autowired ObjectMapper mapper;
+
+    /** One signed-in client across the ordered steps, so its cookies carry over. */
+    static TestClient shared;
+
+    @org.junit.jupiter.api.BeforeEach
+    void client() {
+        if (shared == null) shared = new TestClient(port);
+        client = shared;
+    }
 
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry r) throws IOException {
@@ -181,7 +176,7 @@ class BillingApiTest {
     @Test
     @Order(3)
     void onlyACorrectlySignedWebhookIsAccepted() throws Exception {
-        var anon = new Client();
+        var anon = new TestClient(port);
         String body = event("evt_forged");
         assertThat(anon.webhook(body, "t=1,v1=00").statusCode()).isEqualTo(400);
         String stale =
@@ -195,7 +190,7 @@ class BillingApiTest {
     @Test
     @Order(4)
     void aSignedWebhookGrantsAccessOnceFromStripesOwnRecord() throws Exception {
-        var anon = new Client();
+        var anon = new TestClient(port);
         String body = event("evt_paid");
         String signature = WebhookSignature.header(body, WEBHOOK_SECRET, Instant.now());
         assertThat(anon.webhook(body, signature).statusCode()).isEqualTo(200);
@@ -238,154 +233,5 @@ class BillingApiTest {
     JsonNode json(HttpResponse<String> res) {
         assertThat(res.statusCode()).as(res.body()).isBetween(200, 299);
         return mapper.readTree(res.body());
-    }
-
-    /** Stripe's API as far as Arion uses it, recording every call. */
-    static final class FakeStripe {
-        record Call(String authorization, String idempotencyKey, Map<String, String> form) {}
-
-        final Map<String, List<Call>> calls = new ConcurrentHashMap<>();
-        HttpServer server;
-
-        void start() throws IOException {
-            if (server != null) return;
-            server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-            server.createContext("/", this::handle);
-            server.start();
-        }
-
-        void stop() {
-            server.stop(0);
-        }
-
-        String url() {
-            return "http://127.0.0.1:" + server.getAddress().getPort();
-        }
-
-        List<Call> calls(String key) {
-            return calls.getOrDefault(key, List.of());
-        }
-
-        private void handle(HttpExchange x) throws IOException {
-            String key = x.getRequestMethod() + " " + x.getRequestURI().getPath();
-            String body = new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-            calls.computeIfAbsent(key, k -> new CopyOnWriteArrayList<>())
-                    .add(
-                            new Call(
-                                    x.getRequestHeaders().getFirst("Authorization"),
-                                    x.getRequestHeaders().getFirst("Idempotency-Key"),
-                                    form(body)));
-            long periodEnd = Instant.now().plus(Duration.ofDays(30)).getEpochSecond();
-            String subscription =
-                    """
-                    {"id":"sub_test1","object":"subscription","customer":"cus_test1",
-                     "status":"%s","cancel_at_period_end":false,
-                     "items":{"data":[{"current_period_end":%d,"price":{"id":"price_test"}}]}}
-                    """;
-            String reply =
-                    switch (key) {
-                        case "POST /v1/customers" -> "{\"id\":\"cus_test1\"}";
-                        case "POST /v1/checkout/sessions" ->
-                                "{\"url\":\"https://checkout.stripe.test/c1\"}";
-                        case "POST /v1/billing_portal/sessions" ->
-                                "{\"url\":\"https://billing.stripe.test/p1\"}";
-                        case "GET /v1/subscriptions/sub_test1" ->
-                                subscription.formatted("active", periodEnd);
-                        case "DELETE /v1/subscriptions/sub_test1" ->
-                                subscription.formatted("canceled", periodEnd);
-                        case "GET /v1/prices/price_test" ->
-                                """
-                                {"id":"price_test","unit_amount":1999,"currency":"aud",
-                                 "recurring":{"interval":"month"}}
-                                """;
-                        default -> null;
-                    };
-            byte[] out =
-                    (reply == null ? "{\"error\":{\"message\":\"no such route\"}}" : reply)
-                            .getBytes(StandardCharsets.UTF_8);
-            x.getResponseHeaders().add("Content-Type", "application/json");
-            x.sendResponseHeaders(reply == null ? 404 : 200, out.length);
-            x.getResponseBody().write(out);
-            x.close();
-        }
-
-        private static Map<String, String> form(String body) {
-            var out = new java.util.LinkedHashMap<String, String>();
-            if (body.isEmpty()) return out;
-            for (String pair : body.split("&")) {
-                int eq = pair.indexOf('=');
-                out.put(
-                        URLDecoder.decode(pair.substring(0, eq), StandardCharsets.UTF_8),
-                        URLDecoder.decode(pair.substring(eq + 1), StandardCharsets.UTF_8));
-            }
-            return out;
-        }
-    }
-
-    /** A browser-like client: cookies, and the CSRF header on changes. */
-    static final class Client {
-        static int port;
-        final CookieManager cookies = new CookieManager(null, CookiePolicy.ACCEPT_ALL);
-        final HttpClient http =
-                HttpClient.newBuilder()
-                        .cookieHandler(cookies)
-                        .connectTimeout(Duration.ofSeconds(5))
-                        .build();
-
-        HttpRequest.Builder request(String path) {
-            return HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
-                    .timeout(Duration.ofSeconds(10));
-        }
-
-        void csrf() throws Exception {
-            assertThat(get("/api/v1/auth/csrf").statusCode()).isEqualTo(204);
-        }
-
-        String csrfToken() {
-            return cookies.getCookieStore().getCookies().stream()
-                    .filter(k -> k.getName().equals("XSRF-TOKEN"))
-                    .map(HttpCookie::getValue)
-                    .filter(v -> !v.isEmpty())
-                    .findFirst()
-                    .orElse(null);
-        }
-
-        HttpResponse<String> get(String path) throws Exception {
-            return http.send(request(path).GET().build(), HttpResponse.BodyHandlers.ofString());
-        }
-
-        HttpResponse<String> post(String path, String json) throws Exception {
-            return send("POST", path, json, true);
-        }
-
-        HttpResponse<String> send(String method, String path, String json, boolean withToken)
-                throws Exception {
-            var b =
-                    request(path)
-                            .method(
-                                    method,
-                                    json == null
-                                            ? HttpRequest.BodyPublishers.noBody()
-                                            : HttpRequest.BodyPublishers.ofString(json));
-            if (json != null) b.header("Content-Type", "application/json");
-            String token = csrfToken();
-            if (withToken && token != null) b.header("X-XSRF-TOKEN", token);
-            return http.send(b.build(), HttpResponse.BodyHandlers.ofString());
-        }
-
-        /** As Stripe sends it: no session, no CSRF token. */
-        HttpResponse<String> webhook(String body, String signature) throws Exception {
-            var b =
-                    request("/api/v1/billing/webhook")
-                            .header("Content-Type", "application/json")
-                            .POST(HttpRequest.BodyPublishers.ofString(body));
-            if (signature != null) b.header("Stripe-Signature", signature);
-            return http.send(b.build(), HttpResponse.BodyHandlers.ofString());
-        }
-    }
-
-    @org.junit.jupiter.api.BeforeEach
-    void port() {
-        Client.port = port;
     }
 }

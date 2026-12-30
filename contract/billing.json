@@ -1,0 +1,12 @@
+{
+  "enabled" : true,
+  "premium" : true,
+  "status" : "active",
+  "renewsAt" : "2027-01-29T15:05:40.217780Z",
+  "cancelAtPeriodEnd" : false,
+  "plan" : {
+    "amount" : 1999,
+    "currency" : "aud",
+    "interval" : "month"
+  }
+}

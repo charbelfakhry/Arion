@@ -6,12 +6,11 @@ import au.arion.accounts.AccountDto.PasswordChange;
 import au.arion.accounts.AccountDto.Profile;
 import au.arion.accounts.AccountDto.ProfileChange;
 import au.arion.accounts.AccountDto.Register;
-import au.arion.billing.BillingService;
-import au.arion.billing.Entitlements;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import java.time.Duration;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -46,8 +45,8 @@ class AccountController {
     private final AuthenticationManager authentication;
     private final SecurityContextRepository contexts;
     private final boolean openRegistration;
-    private final Entitlements entitlements;
-    private final BillingService billing;
+    private final PaidAccess access;
+    private final List<AccountClosing> closing;
     private final CookieCsrfTokenRepository csrfCookies =
             CookieCsrfTokenRepository.withHttpOnlyFalse();
 
@@ -58,16 +57,16 @@ class AccountController {
             AuthenticationManager authentication,
             SecurityContextRepository contexts,
             @Value("${arion.accounts.open-registration:true}") boolean openRegistration,
-            Entitlements entitlements,
-            BillingService billing) {
+            PaidAccess access,
+            List<AccountClosing> closing) {
         this.users = users;
         this.passwords = passwords;
         this.throttle = throttle;
         this.authentication = authentication;
         this.contexts = contexts;
         this.openRegistration = openRegistration;
-        this.entitlements = entitlements;
-        this.billing = billing;
+        this.access = access;
+        this.closing = List.copyOf(closing);
     }
 
     /** Sets the XSRF-TOKEN cookie, which the app echoes in X-XSRF-TOKEN on unsafe requests. */
@@ -160,7 +159,7 @@ class AccountController {
             HttpServletRequest req) {
         confirm(me, body.password());
         // Stop the charges first: an account is never deleted while still being billed.
-        billing.cancelForClosedAccount(me.id());
+        for (AccountClosing c : closing) c.beforeClose(me.id());
         users.delete(me.id());
         SecurityContextHolder.clearContext();
         var session = req.getSession(false);
@@ -200,7 +199,7 @@ class AccountController {
 
     private Profile profile(long id) {
         return users.profile(id)
-                .map(u -> AccountMapper.profile(u, entitlements.premium(id)))
+                .map(u -> AccountMapper.profile(u, access.premium(id)))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
     }
 

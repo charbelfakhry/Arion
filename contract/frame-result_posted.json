@@ -1,0 +1,24 @@
+{
+  "event" : "result_posted",
+  "data" : {
+    "id" : 14,
+    "kind" : "result_posted",
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "runnerId" : null,
+    "at" : "2026-12-30T15:05:39.995175Z",
+    "data" : {
+      "places" : [ {
+        "position" : 1,
+        "runnerId" : "a2db9505-78e1-4372-b195-b797d3a978d5"
+      }, {
+        "position" : 2,
+        "runnerId" : "7b22537c-246e-406e-bf8d-52f04465dd40"
+      }, {
+        "position" : 3,
+        "runnerId" : "dea40c1e-52ae-4fe3-8e30-442b5769e84b"
+      } ],
+      "status" : "final",
+      "revision" : 1
+    }
+  }
+}

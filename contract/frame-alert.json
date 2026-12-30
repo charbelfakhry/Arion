@@ -1,0 +1,14 @@
+{
+  "event" : "alert",
+  "data" : {
+    "id" : 1,
+    "kind" : "entry",
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "runnerId" : null,
+    "title" : "Entered",
+    "body" : "Your horse is entered.",
+    "createdAt" : "2026-12-30T15:05:40.268129Z",
+    "read" : false,
+    "url" : "/races/bb2eb5b2-bbac-4aec-8770-d9a589f47219"
+  }
+}

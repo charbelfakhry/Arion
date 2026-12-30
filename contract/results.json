@@ -1,0 +1,51 @@
+[ {
+  "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+  "venue" : "Canberra",
+  "raceNumber" : 1,
+  "name" : "Tab One Pool Hcp (Bm65)",
+  "start" : "2026-12-30T02:08:00Z",
+  "status" : "final",
+  "revision" : 1,
+  "recordedAt" : "2026-12-30T15:05:39.993538Z",
+  "places" : [ {
+    "position" : 1,
+    "margin" : 0.0,
+    "runnerId" : "a2db9505-78e1-4372-b195-b797d3a978d5",
+    "number" : 9,
+    "horse" : "Not Inevitable",
+    "jockey" : "Amy Mclucas",
+    "price" : 3.0
+  }, {
+    "position" : 2,
+    "margin" : 0.5,
+    "runnerId" : "7b22537c-246e-406e-bf8d-52f04465dd40",
+    "number" : 1,
+    "horse" : "Midnight Luna",
+    "jockey" : "Damon Budler",
+    "price" : 10.0
+  }, {
+    "position" : 3,
+    "margin" : 1.75,
+    "runnerId" : "dea40c1e-52ae-4fe3-8e30-442b5769e84b",
+    "number" : 2,
+    "horse" : "Mediaro",
+    "jockey" : "Pierre Boudvillain",
+    "price" : 15.0
+  } ],
+  "dividends" : [ {
+    "product" : "place",
+    "tote" : "NSW",
+    "positions" : "1",
+    "dividend" : 1.5
+  }, {
+    "product" : "quinella",
+    "tote" : "NSW",
+    "positions" : "1-2",
+    "dividend" : 12.8
+  }, {
+    "product" : "win",
+    "tote" : "NSW",
+    "positions" : "1",
+    "dividend" : 3.4
+  } ]
+} ]

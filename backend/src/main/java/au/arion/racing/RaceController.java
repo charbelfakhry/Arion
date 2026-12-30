@@ -1,7 +1,7 @@
 package au.arion.racing;
 
 import au.arion.accounts.Account;
-import au.arion.billing.Entitlements;
+import au.arion.accounts.PaidAccess;
 import au.arion.racing.RacingDto.Card;
 import au.arion.racing.RacingDto.DaySelections;
 import au.arion.racing.RacingDto.Meeting;
@@ -41,12 +41,12 @@ class RaceController {
 
     private final RaceRepository races;
     private final SelectionRepository inputs;
-    private final Entitlements entitlements;
+    private final PaidAccess access;
 
-    RaceController(RaceRepository races, SelectionRepository inputs, Entitlements entitlements) {
+    RaceController(RaceRepository races, SelectionRepository inputs, PaidAccess access) {
         this.races = races;
         this.inputs = inputs;
-        this.entitlements = entitlements;
+        this.access = access;
     }
 
     @GetMapping("/meetings")
@@ -59,7 +59,7 @@ class RaceController {
     @GetMapping("/races/{id}")
     ResponseEntity<Card> race(@PathVariable UUID id, @AuthenticationPrincipal Account me) {
         var card = races.card(id, me.id()).orElseThrow(RaceController::notFound);
-        return ok(RacingMapper.card(card, entitlements.premium(me.id())), 5);
+        return ok(RacingMapper.card(card, access.premium(me.id())), 5);
     }
 
     @GetMapping("/races/{id}/speedmap")
@@ -74,7 +74,7 @@ class RaceController {
                     LocalDate date,
             @AuthenticationPrincipal Account me) {
         LocalDate day = day(date);
-        boolean premium = entitlements.premium(me.id());
+        boolean premium = access.premium(me.id());
         return ok(RacingMapper.daySelections(day, races.selections(day), premium), 30);
     }
 

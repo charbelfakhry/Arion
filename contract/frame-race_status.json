@@ -1,0 +1,15 @@
+{
+  "event" : "race_status",
+  "data" : {
+    "id" : 13,
+    "kind" : "race_status",
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "runnerId" : null,
+    "at" : "2026-12-30T15:05:39.989558Z",
+    "data" : {
+      "to" : "final",
+      "from" : "open",
+      "startTime" : "2026-12-30T04:08:00+02:00"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 package au.arion.events;
 
 import au.arion.accounts.Account;
-import au.arion.billing.Entitlements;
+import au.arion.accounts.PaidAccess;
 import java.io.IOException;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -34,12 +34,12 @@ class StreamController {
 
     private final LiveHub hub;
     private final EventRepository events;
-    private final Entitlements entitlements;
+    private final PaidAccess access;
 
-    StreamController(LiveHub hub, EventRepository events, Entitlements entitlements) {
+    StreamController(LiveHub hub, EventRepository events, PaidAccess access) {
         this.hub = hub;
         this.events = events;
-        this.entitlements = entitlements;
+        this.access = access;
     }
 
     @GetMapping(path = "/stream", produces = "text/event-stream")
@@ -49,7 +49,7 @@ class StreamController {
             @AuthenticationPrincipal Account me) {
         Set<UUID> ids = races(races);
         long after = lastEventId(lastEventId);
-        boolean premium = entitlements.premium(me.id());
+        boolean premium = access.premium(me.id());
         // Replay is read before subscribing would lose events committed in between; subscribing
         // first queues them, and the floor drops whatever the replay already sent.
         var emitter = new SseEmitter(TIMEOUT_MS);

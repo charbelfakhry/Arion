@@ -8,13 +8,15 @@
 #   train     fit the race model on the kept cluster's settled assessments and register it
 #   role      role EMAIL USER|ADMIN on the kept cluster: the only way to make an administrator
 #   check     everything CI runs: formatting, test, the ML tests and the web app's checks
+#   contract  record the API samples in contract/ afresh (after an intended change to a DTO);
+#             then make frontend/test/contract_test.dart pass
 # The model service starts with dev and backfill when the ML venv (ARION_VENV, default
 # .local/venv, from ml/requirements.txt) is installed. dev and backfill also rebuild the web app
 # when Flutter is installed and frontend/ changed (ARION_SKIP_BUILD=1 skips both builds).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mode=${1:-dev}
-case "$mode" in dev|test|backfill|train|role|check) ;; *) echo "Usage: $0 [dev|test|backfill|train|role|check]" >&2; exit 2 ;; esac
+case "$mode" in dev|test|backfill|train|role|check|contract) ;; *) echo "Usage: $0 [dev|test|backfill|train|role|check|contract]" >&2; exit 2 ;; esac
 venv=${ARION_VENV:-.local/venv}
 
 if [[ $mode == check ]]; then
@@ -41,7 +43,7 @@ fi
 pg=${PG_BIN:-$(pg_config --bindir)}
 [[ -x "$pg/initdb" ]] || { echo "Set PG_BIN to a PostgreSQL bin directory" >&2; exit 1; }
 data=${ARION_DATA_DIR:-}
-[[ $mode == test ]] && data=""   # tests always start from nothing
+[[ $mode == test || $mode == contract ]] && data=""   # tests always start from nothing
 if [[ $mode == train && -z $data ]]; then
   echo "train needs ARION_DATA_DIR: the cluster that backfill filled" >&2; exit 2
 fi
@@ -122,6 +124,17 @@ if [[ $mode == role ]]; then
     <<< "SELECT arion.set_role(:'email', :'role')")
   [[ $changed == t ]] || { echo "No client with that email" >&2; exit 1; }
   echo "$2 is now $3"
+  exit 0
+fi
+
+if [[ $mode == contract ]]; then
+  "$pg/createdb" -O arion_owner arion_test
+  (cd backend && ARION_CONTRACT_WRITE=1 \
+    ARION_TEST_DB_URL="jdbc:postgresql://127.0.0.1:$port/arion_test" \
+    ARION_TEST_OWNER_USER=arion_owner ARION_TEST_OWNER_PASSWORD="$ARION_MIGRATOR_PASSWORD" \
+    ARION_TEST_APP_USER=arion_app ARION_TEST_APP_PASSWORD="$ARION_DB_PASSWORD" \
+    ./mvnw -B -ntp -q -Dtest=ContractTest -Dsurefire.failIfNoSpecifiedTests=false test)
+  echo "contract/ recorded; run the app's tests next"
   exit 0
 fi
 

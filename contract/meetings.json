@@ -1,0 +1,174 @@
+[ {
+  "id" : "90b5e99d-57b3-5356-9f13-4cbe1d031134",
+  "venue" : "Canberra",
+  "state" : "ACT",
+  "date" : "2026-12-30",
+  "category" : "T",
+  "trackCondition" : "Soft6",
+  "weather" : null,
+  "firstStart" : "2026-12-30T02:08:00Z",
+  "races" : [ {
+    "id" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "number" : 1,
+    "name" : "Tab One Pool Hcp (Bm65)",
+    "start" : "2026-12-30T02:08:00Z",
+    "status" : "final",
+    "distance" : 2000,
+    "class" : "BM65",
+    "selections" : 2,
+    "winner" : {
+      "number" : 9,
+      "horse" : "Not Inevitable"
+    }
+  }, {
+    "id" : "82d2f116-354e-4e30-b70c-b52971c59035",
+    "number" : 2,
+    "name" : "Ronnie - Happy 80th Birthday + Thank You For 57 Years Of Service To Crc Hcp (Bm65)",
+    "start" : "2026-12-30T02:46:00Z",
+    "status" : "open",
+    "distance" : 1000,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "a8f5198b-0e8f-4e90-85ac-cd333722b3de",
+    "number" : 3,
+    "name" : "Glen Mia Act Saddlery Clan O'sullivan Hcp",
+    "start" : "2026-12-30T03:21:00Z",
+    "status" : "open",
+    "distance" : 1000,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "8f9f654c-8d57-493b-9c84-11e702a36479",
+    "number" : 4,
+    "name" : "Geoff Bloom - 51 Years Of Membership & Service To Crc Mdn Hcp",
+    "start" : "2026-12-30T03:56:00Z",
+    "status" : "open",
+    "distance" : 1000,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "1f8a14a3-daa5-4987-b81f-0babb449fcf4",
+    "number" : 5,
+    "name" : "Nvs Paving & Landscaping Plate (C1)",
+    "start" : "2026-12-30T04:31:00Z",
+    "status" : "open",
+    "distance" : 1600,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "de2e08dc-6704-4081-9bad-3c6ab5a97ce0",
+    "number" : 6,
+    "name" : "Happy 50th Birthday Lidia Lamb Mdn Plate",
+    "start" : "2026-12-30T05:06:00Z",
+    "status" : "open",
+    "distance" : 1300,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "c75a4352-f86d-4871-b29d-8c1f84931b26",
+    "number" : 7,
+    "name" : "Tab Federal Hcp",
+    "start" : "2026-12-30T05:41:00Z",
+    "status" : "open",
+    "distance" : 1300,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "62564ad4-08ca-49fd-bc4d-78ea36208718",
+    "number" : 8,
+    "name" : "Affinity Electrical Technologies Plate (C2)",
+    "start" : "2026-12-30T06:16:00Z",
+    "status" : "open",
+    "distance" : 1300,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  } ]
+}, {
+  "id" : "928c3fb0-0ae9-548c-a2b8-05b3adeaf1d7",
+  "venue" : "Coffs Harbour",
+  "state" : "NSW",
+  "date" : "2026-12-30",
+  "category" : "T",
+  "trackCondition" : "Good4",
+  "weather" : null,
+  "firstStart" : "2026-12-30T02:25:00Z",
+  "races" : [ {
+    "id" : "7e3a5ffb-8b7a-443a-9173-30cb8db74d6f",
+    "number" : 1,
+    "name" : "Nrra Country Championships Qualifier 28 February Mdn Hcp",
+    "start" : "2026-12-30T02:25:00Z",
+    "status" : "open",
+    "distance" : 800,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "c0cd445f-3a7d-4299-9c0f-303ac7b5cfca",
+    "number" : 2,
+    "name" : "2027 Memberships Available Now Country Boosted Mdn Plate",
+    "start" : "2026-12-30T03:00:00Z",
+    "status" : "open",
+    "distance" : 1400,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "e40056fe-0bdc-4ff1-b910-72f213d680ea",
+    "number" : 3,
+    "name" : "Pink Silks Race Day 10 January Mdn Plate",
+    "start" : "2026-12-30T03:35:00Z",
+    "status" : "open",
+    "distance" : 1200,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "26b05144-bfe8-4965-99d1-1a21417d2f8a",
+    "number" : 4,
+    "name" : "Chrc Members Summer Cup",
+    "start" : "2026-12-30T04:10:00Z",
+    "status" : "open",
+    "distance" : 1200,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "9c44c898-25f3-47e4-89b0-a62c3c66c5c7",
+    "number" : 5,
+    "name" : "Tab Venue Mode Hcp (Bm58)",
+    "start" : "2026-12-30T04:45:00Z",
+    "status" : "open",
+    "distance" : 1600,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "c39dc349-cd13-4333-a951-e1be155c4110",
+    "number" : 6,
+    "name" : "Jv's Brick & Block Laying Country Boosted Hcp (C2)",
+    "start" : "2026-12-30T05:20:00Z",
+    "status" : "open",
+    "distance" : 1300,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  }, {
+    "id" : "10acab75-238b-4e83-8373-4db8aa7b2fc9",
+    "number" : 7,
+    "name" : "Trevor Hardy Sprint Hcp (Bm58)",
+    "start" : "2026-12-30T05:55:00Z",
+    "status" : "open",
+    "distance" : 1000,
+    "class" : null,
+    "selections" : 0,
+    "winner" : null
+  } ]
+} ]

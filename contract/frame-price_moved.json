@@ -1,0 +1,15 @@
+{
+  "event" : "price_moved",
+  "data" : {
+    "id" : 15,
+    "kind" : "price_moved",
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "runnerId" : "a2db9505-78e1-4372-b195-b797d3a978d5",
+    "at" : "2026-12-30T15:05:40.006300Z",
+    "data" : {
+      "to" : 3.0,
+      "from" : 2.6,
+      "place" : 1.35
+    }
+  }
+}

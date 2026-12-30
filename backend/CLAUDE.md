@@ -9,6 +9,7 @@ Spring Boot 4.1 on Java 17, built with the Maven wrapper. PostgreSQL is accessed
 ./mvnw spotless:check                       # CI gate
 ./mvnw -Dtest=AnalysisTest test             # pure engine tests, no DB
 (cd .. && ./scripts/local.sh test)          # everything: disposable Postgres, SQL invariants, DB tests
+(cd .. && ./scripts/local.sh contract)      # re-record contract/ after an intended DTO change
 ```
 
 DB tests (`FeedRepositoryTest`, `SelectionPipelineTest`, `EventStreamTest`, `AlertFlowTest`, `PushSenderTest`, and `ApiTest`, which runs the real server over HTTP) run only when `ARION_TEST_DB_URL` is set. `local.sh test` sets it against a throwaway database. **Never point it at a real database**, because `TestDatabase.fresh()` truncates.
@@ -26,7 +27,7 @@ DB tests (`FeedRepositoryTest`, `SelectionPipelineTest`, `EventStreamTest`, `Ale
 | `accounts` | `Security` (the filter chain), `AccountController` (sign-up, sign-in, profile), `PasswordLogin`, `Passwords` (Argon2id, bounded concurrency), `LoginThrottle`, `UserRepository` and the session principal `Account` |
 | `racing` | Race-day reads: `RaceRepository` (meetings, race card, selections, results as rows), `RacingMapper` (rows to documents, and the speed map from the engine's settling estimates) and `RaceController` |
 | `blackbook` | `BlackbookRepository` and `BlackbookController`: follow, edit, unfollow, prefix search |
-| `billing` | Stripe subscriptions: `BillingSettings` (on only when all three Stripe settings are set), `StripeClient` (the only HTTP to Stripe: form-encoded, idempotency keys, 10 s), the pure `StripeMapper` and `WebhookSignature`, `BillingRepository`, `BillingService` (Checkout, portal, webhook, cancel on account close), `BillingController`, and `Entitlements`, which every paid read asks |
+| `billing` | Stripe subscriptions, a leaf no feature imports: `BillingSettings` (on only when all three Stripe settings are set), `StripeClient` (the only HTTP to Stripe: form-encoded, idempotency keys, 10 s), the pure `StripeMapper` and `WebhookSignature`, `BillingRepository`, `BillingService` (Checkout, portal, webhook; the `AccountClosing` that cancels), `BillingController`, and `Entitlements`, the `PaidAccess` every paid read asks |
 | `admin` | `HealthRepository`, `AdminMapper` (including when Arion counts as degraded) and `AdminController` |
 
 Each feature that serves the API has the same four parts:
@@ -34,11 +35,13 @@ Each feature that serves the API has the same four parts:
 | Part | Name | Rule |
 |---|---|---|
 | Repository | `<Name>Repository`, `@Repository` | **The only place SQL runs.** Returns domain records or flat `*Row` records it declares, never JSON or DTOs, and takes domain inputs, never request bodies |
-| DTO | records nested in `<Feature>Dto` | Every request and response body. They are the wire contract with the app (`frontend/lib/data/`): keep names and JSON types in step with it. Whole-number columns map to `int`/`Integer`, `numeric` to `BigDecimal`, so the app sees the same JSON types |
+| DTO | records nested in `<Feature>Dto` | Every request and response body. They are the wire contract with the app (`frontend/lib/data/`), pinned by real samples in `contract/`: change one, then `./scripts/local.sh contract` and the app's mappers, in one commit. Whole-number columns map to `int`/`Integer`, `numeric` to `BigDecimal`, so the app sees the same JSON types |
 | Mapper | `<Feature>Mapper`, a final class of static methods | Pure: rows to DTOs, request DTOs to repository inputs, plus display rules such as grouping, summaries and URLs. No I/O. Unit-tested in `<Feature>MapperTest` |
 | Controller | `<Feature>Controller` | HTTP only: validate, call the repository, map, set status and caching. Returns `ResponseEntity<SomeDto>`, never a `String` of JSON or a `Map` |
 
-`ArchitectureTest` enforces the repository and controller rules, and that no SQL builds JSON for the API.
+`ArchitectureTest` enforces the repository and controller rules, and that no SQL builds JSON for the API. It also fixes which packages each package may use (`ALLOWED`: an acyclic graph; a new package or edge is added there on purpose), and keeps `analysis` free of Spring, JDBC, HTTP and the clock. Features never import `billing`: they ask `accounts.PaidAccess`, and account deletion runs every `accounts.AccountClosing`, both of which billing implements.
+
+`ContractTest` checks every response the app reads against `contract/` (see `contract/README.md`), and `frontend/test/contract_test.dart` parses the same samples, so the two sides cannot drift apart unnoticed.
 
 Put new code in the feature package it belongs to. Don't add `controller/`, `service/` or `repository/` layer packages, or `utils`.
 
@@ -79,7 +82,7 @@ Put new code in the feature package it belongs to. Don't add `controller/`, `ser
 - Validate request bodies with Bean Validation on records, and answer with `ResponseStatusException` (a ProblemDetail). Never echo internals.
 
 **Paid features.**
-- What is paid is decided on the server, per response: `Entitlements.premium(userId)` (backed by the SQL function `arion.is_premium`, the single definition). Mappers take a `premium` flag and leave paid fields null with `locked: true`; never send a paid field and rely on the app to hide it. The live stream does the same per subscriber (`LiveHub.teaser`), including Last-Event-ID replay.
+- What is paid is decided on the server, per response: `PaidAccess.premium(userId)` (backed by the SQL function `arion.is_premium`, the single definition). Mappers take a `premium` flag and leave paid fields null with `locked: true`; never send a paid field and rely on the app to hide it. The live stream does the same per subscriber (`LiveHub.teaser`), including Last-Event-ID replay.
 - A webhook is a hint: verify its signature, skip an event already in `stripe_event`, then fetch the subscription from Stripe and apply that. Never take status from the event body.
 - Stripe calls happen outside DB transactions and never on the event-stream thread.
 

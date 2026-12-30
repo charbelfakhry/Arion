@@ -1,0 +1,51 @@
+{
+  "date" : "2026-12-30",
+  "summary" : {
+    "count" : 2,
+    "settled" : 2,
+    "won" : 1,
+    "placed" : 0,
+    "units" : -0.4
+  },
+  "selections" : [ {
+    "id" : 1,
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "venue" : "Canberra",
+    "raceNumber" : 1,
+    "start" : "2026-12-30T02:08:00Z",
+    "status" : "final",
+    "kind" : "top",
+    "runnerId" : null,
+    "number" : null,
+    "horse" : null,
+    "confidence" : "medium",
+    "price" : null,
+    "currentPrice" : null,
+    "probability" : null,
+    "rationale" : null,
+    "publishedAt" : "2026-12-30T15:05:39.960062Z",
+    "outcome" : "won",
+    "units" : 1.6,
+    "locked" : true
+  }, {
+    "id" : 2,
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "venue" : "Canberra",
+    "raceNumber" : 1,
+    "start" : "2026-12-30T02:08:00Z",
+    "status" : "final",
+    "kind" : "each_way",
+    "runnerId" : null,
+    "number" : null,
+    "horse" : null,
+    "confidence" : "low",
+    "price" : null,
+    "currentPrice" : null,
+    "probability" : null,
+    "rationale" : null,
+    "publishedAt" : "2026-12-30T15:05:39.960655Z",
+    "outcome" : "lost",
+    "units" : -2.0,
+    "locked" : true
+  } ]
+}

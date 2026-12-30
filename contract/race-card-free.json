@@ -1,0 +1,410 @@
+{
+  "id" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+  "meetingId" : "90b5e99d-57b3-5356-9f13-4cbe1d031134",
+  "venue" : "Canberra",
+  "state" : "ACT",
+  "date" : "2026-12-30",
+  "number" : 1,
+  "name" : "Tab One Pool Hcp (Bm65)",
+  "distance" : 2000,
+  "class" : "BM65",
+  "start" : "2026-12-30T02:08:00Z",
+  "actualStart" : "2026-12-30T02:08:00Z",
+  "status" : "final",
+  "trackCondition" : "Soft6",
+  "weather" : null,
+  "rail" : "True. (Pent: 4.72)",
+  "prize" : 22000,
+  "positionsPaid" : 3,
+  "updatedAt" : "2026-12-30T15:05:39.989454Z",
+  "runners" : [ {
+    "id" : "7b22537c-246e-406e-bf8d-52f04465dd40",
+    "number" : 1,
+    "barrier" : 3,
+    "horseId" : 1,
+    "horse" : "Midnight Luna",
+    "jockeyId" : 1,
+    "jockey" : "Damon Budler",
+    "trainerId" : 1,
+    "trainer" : "Rob Potter",
+    "weight" : 61.0,
+    "claim" : null,
+    "gear" : null,
+    "emergency" : false,
+    "scratched" : false,
+    "lastStarts" : "x61146x662",
+    "rating" : 96,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 3,
+      "places" : 15
+    },
+    "price" : {
+      "win" : 10.0,
+      "place" : 2.7,
+      "open" : 9.5,
+      "high" : 12.0,
+      "low" : 9.5,
+      "updatedAt" : "2026-12-30T15:05:39.886601Z"
+    },
+    "flucs" : [ 10.0 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "dea40c1e-52ae-4fe3-8e30-442b5769e84b",
+    "number" : 2,
+    "barrier" : 4,
+    "horseId" : 2,
+    "horse" : "Mediaro",
+    "jockeyId" : 2,
+    "jockey" : "Pierre Boudvillain",
+    "trainerId" : 2,
+    "trainer" : "Matthew Smith",
+    "weight" : 60.0,
+    "claim" : null,
+    "gear" : "Blinkers FIRST TIME [Blinkers]",
+    "emergency" : false,
+    "scratched" : false,
+    "lastStarts" : "45x049x768",
+    "rating" : 90,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 5,
+      "places" : 20
+    },
+    "price" : {
+      "win" : 15.0,
+      "place" : 3.5,
+      "open" : 14.0,
+      "high" : 18.0,
+      "low" : 14.0,
+      "updatedAt" : "2026-12-30T15:05:39.887463Z"
+    },
+    "flucs" : [ 15.0 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "0bc190d2-b9be-488b-ab57-856126d246ab",
+    "number" : 3,
+    "barrier" : 1,
+    "horseId" : 3,
+    "horse" : "Gold Tracker",
+    "jockeyId" : 3,
+    "jockey" : "Blaike Mcdougall",
+    "trainerId" : 3,
+    "trainer" : "Michael Travers",
+    "weight" : 59.0,
+    "claim" : null,
+    "gear" : "[Blinkers, Concussion Plates (Front)]",
+    "emergency" : false,
+    "scratched" : false,
+    "lastStarts" : "0938102963",
+    "rating" : 97,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 6,
+      "places" : 18
+    },
+    "price" : {
+      "win" : 12.0,
+      "place" : 3.0,
+      "open" : 13.0,
+      "high" : 14.0,
+      "low" : 12.0,
+      "updatedAt" : "2026-12-30T15:05:39.887537Z"
+    },
+    "flucs" : [ 12.0 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "71a3ead2-8005-4628-9825-3959cb35a724",
+    "number" : 4,
+    "barrier" : 8,
+    "horseId" : 4,
+    "horse" : "Hard Grunt",
+    "jockeyId" : 4,
+    "jockey" : "Brodie Loy",
+    "trainerId" : 4,
+    "trainer" : "Gratz Vella",
+    "weight" : 59.0,
+    "claim" : null,
+    "gear" : "[Blinkers, Blinkers (Near Side)]",
+    "emergency" : false,
+    "scratched" : false,
+    "lastStarts" : "7597131821",
+    "rating" : 100,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 9,
+      "places" : 17
+    },
+    "price" : {
+      "win" : 9.0,
+      "place" : 2.6,
+      "open" : 8.5,
+      "high" : 10.0,
+      "low" : 8.5,
+      "updatedAt" : "2026-12-30T15:05:39.887598Z"
+    },
+    "flucs" : [ 9.0 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "b0f9c307-6a5a-4ca4-acb3-29559d30ef63",
+    "number" : 5,
+    "barrier" : 5,
+    "horseId" : 5,
+    "horse" : "Pure Melody",
+    "jockeyId" : 5,
+    "jockey" : "Rebecca Bronett Prag",
+    "trainerId" : 5,
+    "trainer" : "Norm Gardner",
+    "weight" : 59.0,
+    "claim" : 0.0,
+    "gear" : "[Cheekers]",
+    "emergency" : false,
+    "scratched" : false,
+    "lastStarts" : "54x4531130",
+    "rating" : 94,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 6,
+      "places" : 17
+    },
+    "price" : {
+      "win" : 7.0,
+      "place" : 2.2,
+      "open" : 7.5,
+      "high" : 8.0,
+      "low" : 7.0,
+      "updatedAt" : "2026-12-30T15:05:39.887665Z"
+    },
+    "flucs" : [ 7.0 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "edfb614c-a6b9-4f18-a87a-e3ef1b83e963",
+    "number" : 6,
+    "barrier" : 9,
+    "horseId" : 6,
+    "horse" : "Elivina",
+    "jockeyId" : 6,
+    "jockey" : "Alysha Collett",
+    "trainerId" : 6,
+    "trainer" : "Kerry Parker",
+    "weight" : 58.5,
+    "claim" : null,
+    "gear" : "[Cross-over Nose Band]",
+    "emergency" : false,
+    "scratched" : false,
+    "lastStarts" : "x27537x663",
+    "rating" : 96,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 4,
+      "places" : 19
+    },
+    "price" : {
+      "win" : 8.0,
+      "place" : 2.4,
+      "open" : 8.0,
+      "high" : 9.5,
+      "low" : 8.0,
+      "updatedAt" : "2026-12-30T15:05:39.887727Z"
+    },
+    "flucs" : [ 8.0 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "dae5017a-3771-4d6f-9f80-f40719912587",
+    "number" : 7,
+    "barrier" : 7,
+    "horseId" : 7,
+    "horse" : "Canjustify",
+    "jockeyId" : 7,
+    "jockey" : "Louis-Philippe Beuzelin",
+    "trainerId" : 7,
+    "trainer" : "Richard Litt",
+    "weight" : 58.0,
+    "claim" : null,
+    "gear" : null,
+    "emergency" : false,
+    "scratched" : false,
+    "lastStarts" : "7537216x26",
+    "rating" : 94,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 12,
+      "places" : 27
+    },
+    "price" : {
+      "win" : 5.5,
+      "place" : 1.9,
+      "open" : 5.5,
+      "high" : 6.0,
+      "low" : 5.5,
+      "updatedAt" : "2026-12-30T15:05:39.887787Z"
+    },
+    "flucs" : [ 5.5 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "5c4012bb-24f3-46b4-b945-d5fadd5e9d93",
+    "number" : 8,
+    "barrier" : 6,
+    "horseId" : 8,
+    "horse" : "Miss Defy",
+    "jockeyId" : 8,
+    "jockey" : "Jean Van Overmeire",
+    "trainerId" : 8,
+    "trainer" : "Luke Pepper",
+    "weight" : 55.5,
+    "claim" : null,
+    "gear" : "[Winkers]",
+    "emergency" : false,
+    "scratched" : true,
+    "lastStarts" : "7053427232",
+    "rating" : 98,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 4,
+      "places" : 21
+    },
+    "price" : {
+      "win" : 12.0,
+      "place" : 3.0,
+      "open" : 11.0,
+      "high" : 14.0,
+      "low" : 11.0,
+      "updatedAt" : "2026-12-30T15:05:39.887817Z"
+    },
+    "flucs" : [ 12.0 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "a2db9505-78e1-4372-b195-b797d3a978d5",
+    "number" : 9,
+    "barrier" : 2,
+    "horseId" : 9,
+    "horse" : "Not Inevitable",
+    "jockeyId" : 9,
+    "jockey" : "Amy Mclucas",
+    "trainerId" : 9,
+    "trainer" : "John Sargent",
+    "weight" : 55.0,
+    "claim" : null,
+    "gear" : null,
+    "emergency" : false,
+    "scratched" : false,
+    "lastStarts" : "8x61",
+    "rating" : 96,
+    "jockeyForm" : {
+      "starts" : 50,
+      "wins" : 5,
+      "places" : 14
+    },
+    "price" : {
+      "win" : 3.0,
+      "place" : 1.35,
+      "open" : 2.8,
+      "high" : 2.8,
+      "low" : 2.6,
+      "updatedAt" : "2026-12-30T15:05:40.005769Z"
+    },
+    "flucs" : [ 2.6, 3.0 ],
+    "assessment" : null,
+    "followed" : [ ]
+  }, {
+    "id" : "46c52f19-a03b-4e19-9946-f1e20c3b2aff",
+    "number" : 10,
+    "barrier" : 9,
+    "horseId" : 10,
+    "horse" : "Splendid Magnus",
+    "jockeyId" : null,
+    "jockey" : null,
+    "trainerId" : 10,
+    "trainer" : "Natalie Jarvis",
+    "weight" : 55.0,
+    "claim" : null,
+    "gear" : "[Blinkers, Ear Muffs (Pre-Race Only)]",
+    "emergency" : false,
+    "scratched" : true,
+    "lastStarts" : "x088418734",
+    "rating" : null,
+    "jockeyForm" : {
+      "starts" : null,
+      "wins" : null,
+      "places" : null
+    },
+    "price" : {
+      "win" : null,
+      "place" : null,
+      "open" : 51.0,
+      "high" : 61.0,
+      "low" : 51.0,
+      "updatedAt" : "2026-12-30T15:05:39.887867Z"
+    },
+    "flucs" : [ ],
+    "assessment" : null,
+    "followed" : [ ]
+  } ],
+  "analysis" : null,
+  "selections" : [ {
+    "kind" : "top",
+    "runnerId" : null,
+    "confidence" : "medium",
+    "price" : null,
+    "probability" : null,
+    "rationale" : null,
+    "publishedAt" : "2026-12-30T15:05:39.960062Z",
+    "outcome" : "won",
+    "units" : 1.6,
+    "locked" : true
+  }, {
+    "kind" : "each_way",
+    "runnerId" : null,
+    "confidence" : "low",
+    "price" : null,
+    "probability" : null,
+    "rationale" : null,
+    "publishedAt" : "2026-12-30T15:05:39.960655Z",
+    "outcome" : "lost",
+    "units" : -2.0,
+    "locked" : true
+  } ],
+  "result" : {
+    "status" : "final",
+    "revision" : 1,
+    "recordedAt" : "2026-12-30T15:05:39.993538Z",
+    "protest" : null,
+    "places" : [ {
+      "runnerId" : "a2db9505-78e1-4372-b195-b797d3a978d5",
+      "position" : 1,
+      "margin" : 0.0
+    }, {
+      "runnerId" : "7b22537c-246e-406e-bf8d-52f04465dd40",
+      "position" : 2,
+      "margin" : 0.5
+    }, {
+      "runnerId" : "dea40c1e-52ae-4fe3-8e30-442b5769e84b",
+      "position" : 3,
+      "margin" : 1.75
+    } ],
+    "dividends" : [ {
+      "product" : "place",
+      "tote" : "NSW",
+      "positions" : "1",
+      "dividend" : 1.5
+    }, {
+      "product" : "quinella",
+      "tote" : "NSW",
+      "positions" : "1-2",
+      "dividend" : 12.8
+    }, {
+      "product" : "win",
+      "tote" : "NSW",
+      "positions" : "1",
+      "dividend" : 3.4
+    } ]
+  }
+}

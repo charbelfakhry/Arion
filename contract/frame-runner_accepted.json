@@ -1,0 +1,16 @@
+{
+  "event" : "runner_accepted",
+  "data" : {
+    "id" : 1,
+    "kind" : "runner_accepted",
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "runnerId" : "7b22537c-246e-406e-bf8d-52f04465dd40",
+    "at" : "2026-12-30T15:05:39.883586Z",
+    "data" : {
+      "number" : 1,
+      "horseId" : 1,
+      "jockeyId" : 1,
+      "trainerId" : 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status" : "degraded",
+  "checkedAt" : "2026-12-30T15:05:40.535172Z",
+  "feed" : [ ],
+  "races" : {
+    "stalled" : 14,
+    "upcoming24h" : 0,
+    "next" : null
+  },
+  "jobs" : [ ],
+  "events" : {
+    "lag" : 16,
+    "cursors" : { }
+  },
+  "selections" : {
+    "last24h" : 2,
+    "last" : "2026-12-30T15:05:39.960655Z"
+  },
+  "models" : [ ],
+  "live" : {
+    "subscribers" : 0
+  },
+  "push" : {
+    "enabled" : false,
+    "subscriptions" : 0,
+    "backlog" : 1
+  },
+  "clients" : 2
+}

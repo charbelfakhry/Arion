@@ -1,0 +1,51 @@
+{
+  "date" : "2026-12-30",
+  "summary" : {
+    "count" : 2,
+    "settled" : 2,
+    "won" : 1,
+    "placed" : 0,
+    "units" : -0.4
+  },
+  "selections" : [ {
+    "id" : 1,
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "venue" : "Canberra",
+    "raceNumber" : 1,
+    "start" : "2026-12-30T02:08:00Z",
+    "status" : "final",
+    "kind" : "top",
+    "runnerId" : "a2db9505-78e1-4372-b195-b797d3a978d5",
+    "number" : 9,
+    "horse" : "Not Inevitable",
+    "confidence" : "medium",
+    "price" : 2.6,
+    "currentPrice" : 3.0,
+    "probability" : 0.27975,
+    "rationale" : "#9 Not Inevitable is backed by 1 form rule, with support in the market, an ideal gap between runs and a winning record with this jockey. Expected pace: slow.",
+    "publishedAt" : "2026-12-30T15:05:39.960062Z",
+    "outcome" : "won",
+    "units" : 1.6,
+    "locked" : false
+  }, {
+    "id" : 2,
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "venue" : "Canberra",
+    "raceNumber" : 1,
+    "start" : "2026-12-30T02:08:00Z",
+    "status" : "final",
+    "kind" : "each_way",
+    "runnerId" : "edfb614c-a6b9-4f18-a87a-e3ef1b83e963",
+    "number" : 6,
+    "horse" : "Elivina",
+    "confidence" : "low",
+    "price" : 8.0,
+    "currentPrice" : 8.0,
+    "probability" : 0.36087,
+    "rationale" : "36% to place in the first 3. #6 Elivina is backed by 1 form rule, with weight relief, a fast last start and an ideal gap between runs. Expected pace: slow.",
+    "publishedAt" : "2026-12-30T15:05:39.960655Z",
+    "outcome" : "lost",
+    "units" : -2.0,
+    "locked" : false
+  } ]
+}

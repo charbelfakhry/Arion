@@ -1,0 +1,16 @@
+{
+  "event" : "runner_scratched",
+  "data" : {
+    "id" : 16,
+    "kind" : "runner_scratched",
+    "raceId" : "bb2eb5b2-bbac-4aec-8770-d9a589f47219",
+    "runnerId" : "5c4012bb-24f3-46b4-b945-d5fadd5e9d93",
+    "at" : "2026-12-30T15:05:40.016230Z",
+    "data" : {
+      "number" : 8,
+      "horseId" : 8,
+      "jockeyId" : 8,
+      "trainerId" : 8
+    }
+  }
+}

@@ -40,7 +40,7 @@ As a file passes about 400 lines, split it by feature into focused widget files 
 
 **Models and mappers.**
 - Domain models are immutable classes with `final` fields and no JSON code. Parse JSON once, in a `*Mapper` (`RacingMapper.raceCard(J j)`), at the boundary. Widgets never index into `Map<String, dynamic>`.
-- Mapper field names follow the server's DTOs (`backend/.../<feature>/<Feature>Dto.java`), which are the wire contract; change both together.
+- Mapper field names follow the server's DTOs (`backend/.../<feature>/<Feature>Dto.java`), which are the wire contract; change both together. `test/contract_test.dart` parses real server responses from `../contract/` with every mapper: when the server's shape changes on purpose, it re-records them (`./scripts/local.sh contract`) and this test shows what to update.
 - Validate server invariants when parsing and throw `FormatException` on bad shapes. Never render partially valid data silently.
 - Put derived display values on the model as getters (`percent`, `fair`, `result`), not inline in `build`.
 

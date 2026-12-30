@@ -166,7 +166,24 @@ flowchart LR
 - **DTOs** are records nested in `<Feature>Dto` (`RacingDto.Card`, `BlackbookDto.Entry`, `AlertDto.Item`, …). They are the wire contract with the Flutter models in `frontend/lib/data/`.
 - **Mappers** (`RacingMapper`, `BlackbookMapper`, `AlertMapper`, `AdminMapper`, `AccountMapper`) are pure static functions. They group child rows under their parents, compute summaries and URLs, and decide display rules such as when health is degraded. Unit tests cover them without a database.
 - **Feed mappers** (`LadbrokesMapper`, `FormGuideMapper`) do the same at the other edge: Ladbrokes JSON to `Feed` records. `StripeMapper` does it for Stripe.
-- `ArchitectureTest` fails the build if SQL appears outside a repository, if a controller returns a `String` or `Map`, or if SQL builds JSON.
+- `ArchitectureTest` fails the build if SQL appears outside a repository, if a controller returns a `String` or `Map`, or if SQL builds JSON. It also holds the allowed dependencies between packages, shown below, and fails on any other edge, on a new package nobody placed, or on a cycle. The engine (`analysis`) may use no framework, database, network or clock.
+
+```mermaid
+flowchart BT
+  analysis
+  feed --> analysis
+  selection --> analysis
+  jobs --> feed & selection
+  racing --> analysis & selection & accounts
+  events --> accounts
+  alerts --> accounts & events
+  blackbook --> accounts
+  admin --> alerts & events
+  billing --> accounts
+```
+
+  `billing` is a leaf: features ask `accounts.PaidAccess` and closing an account runs every `accounts.AccountClosing`; billing implements both. Taking payments out, or swapping the provider, touches no other package.
+- **The wire contract** is pinned by real responses in `contract/`: the backend's `ContractTest` records them from a race day built through the feed and the pipeline and fails when the server's shape drifts, and the app's `contract_test.dart` parses each one with its mappers.
 
 The Flutter client mirrors this in four layers. `lib/domain/` holds plain Dart models and the pure live-event reducer. `lib/data/` holds the API client, mappers from JSON to domain models, request DTOs and repositories. `lib/state/` holds the Riverpod notifiers, and the screens sit on top. A selection's pick is a separate, nullable object (`Pick`, `DayPick`), so a screen cannot show a runner the server withheld. `test/architecture_test.dart` checks the import rules between the layers.
 

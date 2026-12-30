@@ -1,0 +1,9 @@
+{
+  "id" : 2,
+  "email" : "free@example.com",
+  "displayName" : "Contract Client",
+  "role" : "USER",
+  "notifySelections" : true,
+  "createdAt" : "2026-12-30T15:05:40.330660Z",
+  "premium" : false
+}

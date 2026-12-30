@@ -1,5 +1,6 @@
 package au.arion.billing;
 
+import au.arion.accounts.AccountClosing;
 import au.arion.billing.StripeClient.StripeException;
 import java.time.Duration;
 import java.time.Instant;
@@ -20,7 +21,7 @@ import tools.jackson.databind.ObjectMapper;
  * stale status behind.
  */
 @Service
-public class BillingService {
+class BillingService implements AccountClosing {
     private static final Logger log = LoggerFactory.getLogger(BillingService.class);
     static final Duration PLAN_CACHE = Duration.ofHours(1);
 
@@ -46,7 +47,7 @@ public class BillingService {
                     "customer.subscription.resumed");
 
     /** The client's request cannot be met (already subscribed, nothing to manage, billing off). */
-    public static final class Refused extends ResponseStatusException {
+    static final class Refused extends ResponseStatusException {
         Refused(int status, String message) {
             super(HttpStatusCode.valueOf(status), message);
         }
@@ -161,7 +162,8 @@ public class BillingService {
      * Stops the charges before an account is closed: cancels a live subscription at once. Throws
      * when Stripe cannot confirm, so the account is not deleted while still being billed.
      */
-    public void cancelForClosedAccount(long userId) {
+    @Override
+    public void beforeClose(long userId) {
         if (!settings.enabled()) return;
         var row = billing.find(userId).orElse(null);
         if (row == null || row.subscriptionId() == null) return;

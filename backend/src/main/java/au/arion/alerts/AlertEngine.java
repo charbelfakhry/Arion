@@ -1,9 +1,9 @@
 package au.arion.alerts;
 
+import au.arion.accounts.PaidAccess;
 import au.arion.alerts.AlertText.Draft;
 import au.arion.alerts.AlertText.Follow;
 import au.arion.alerts.AlertText.Trigger;
-import au.arion.billing.Entitlements;
 import au.arion.events.DomainEvent;
 import au.arion.events.EventSink;
 import au.arion.events.LiveHub;
@@ -49,8 +49,8 @@ class AlertEngine implements EventSink {
             LiveHub hub,
             PushSender push,
             ObjectMapper mapper,
-            Entitlements entitlements) {
-        this(store, hub, push, mapper, entitlements.paywall());
+            PaidAccess access) {
+        this(store, hub, push, mapper, access.paywall());
     }
 
     /** {@code paywall}: selection alerts go only to clients with a subscription. */

@@ -1,0 +1,12 @@
+{
+  "enabled" : true,
+  "premium" : false,
+  "status" : "none",
+  "renewsAt" : null,
+  "cancelAtPeriodEnd" : false,
+  "plan" : {
+    "amount" : 1999,
+    "currency" : "aud",
+    "interval" : "month"
+  }
+}
