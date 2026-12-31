@@ -51,6 +51,7 @@ class ArchitectureTest {
     private static final Path MAIN = Path.of("src/main/java/au/arion");
     private static final Pattern DATA_ACCESS =
             Pattern.compile("JdbcTemplate|prepareStatement|createStatement|DataSource");
+    private static final Pattern PREMIUM_CALL = Pattern.compile("\\.premium\\([^)]");
     private static final Pattern RAW_BODY =
             Pattern.compile(
                     "ResponseEntity<(String|Map|Object)|^\\s+Map<String, \\w+> \\w+\\(",
@@ -90,6 +91,20 @@ class ArchitectureTest {
                                 p ->
                                         read(p).contains("json_build_object")
                                                 || read(p).contains("json_agg"))
+                        .toList();
+        assertThat(offenders).isEmpty();
+    }
+
+    /**
+     * A handler learns whether its caller has paid from its {@code Viewer} parameter, resolved once
+     * per request; features never ask {@code PaidAccess} about a client themselves.
+     */
+    @Test
+    void featuresLearnWhoHasPaidFromTheViewer() throws IOException {
+        var offenders =
+                sources().stream()
+                        .filter(p -> !Set.of("accounts", "billing").contains(packageOf(p)))
+                        .filter(p -> PREMIUM_CALL.matcher(read(p)).find())
                         .toList();
         assertThat(offenders).isEmpty();
     }

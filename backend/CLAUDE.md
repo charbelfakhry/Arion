@@ -39,7 +39,7 @@ Each feature that serves the API has the same four parts:
 | Mapper | `<Feature>Mapper`, a final class of static methods | Pure: rows to DTOs, request DTOs to repository inputs, plus display rules such as grouping, summaries and URLs. No I/O. Unit-tested in `<Feature>MapperTest` |
 | Controller | `<Feature>Controller` | HTTP only: validate, call the repository, map, set status and caching. Returns `ResponseEntity<SomeDto>`, never a `String` of JSON or a `Map` |
 
-`ArchitectureTest` enforces the repository and controller rules, and that no SQL builds JSON for the API. It also fixes which packages each package may use (`ALLOWED`: an acyclic graph; a new package or edge is added there on purpose), and keeps `analysis` free of Spring, JDBC, HTTP and the clock. Features never import `billing`: they ask `accounts.PaidAccess`, and account deletion runs every `accounts.AccountClosing`, both of which billing implements.
+`ArchitectureTest` enforces the repository and controller rules, and that no SQL builds JSON for the API. It also fixes which packages each package may use (`ALLOWED`: an acyclic graph; a new package or edge is added there on purpose), and keeps `analysis` free of Spring, JDBC, HTTP and the clock. Features never import `billing`: they learn who has paid from `accounts.Viewer` (or `PaidAccess.paywall()`), and account deletion runs every `accounts.AccountClosing`, both of which billing implements.
 
 `ContractTest` checks every response the app reads against `contract/` (see `contract/README.md`), and `frontend/test/contract_test.dart` parses the same samples, so the two sides cannot drift apart unnoticed.
 
@@ -72,7 +72,7 @@ Put new code in the feature package it belongs to. Don't add `controller/`, `ser
 - Form-guide content is licensed. Store figures and records, and never republish raw comments or form text.
 
 **API and security.**
-- Everything under `/api` needs a session, except `GET /auth/csrf`, `POST /auth/login|register` and Stripe's `POST /billing/webhook`, which proves itself by signature instead. `/api/v1/admin/**` needs `ADMIN`. Take the caller from `@AuthenticationPrincipal Account`, and scope every query by its id: a client must never reach another client's rows.
+- Everything under `/api` needs a session, except `GET /auth/csrf`, `POST /auth/login|register` and Stripe's `POST /billing/webhook`, which proves itself by signature instead. `/api/v1/admin/**` needs `ADMIN`. Take the caller from `@AuthenticationPrincipal Account`, or from a `Viewer` parameter when the response depends on whether they have paid, and scope every query by its id: a client must never reach another client's rows.
 - Unsafe requests need the CSRF token (double-submit cookie). Don't disable CSRF for an endpoint; the app sends the header. The one exemption is the Stripe webhook (`Security.STRIPE_WEBHOOK`), which no browser calls.
 - Roles change only through the owner-only `arion.set_role`. The app role has no INSERT or UPDATE on `app_user.role`.
 - Anything that signs a client in goes through `AccountController.establish`, which rotates the session id and the CSRF token.
@@ -82,7 +82,7 @@ Put new code in the feature package it belongs to. Don't add `controller/`, `ser
 - Validate request bodies with Bean Validation on records, and answer with `ResponseStatusException` (a ProblemDetail). Never echo internals.
 
 **Paid features.**
-- What is paid is decided on the server, per response: `PaidAccess.premium(userId)` (backed by the SQL function `arion.is_premium`, the single definition). Mappers take a `premium` flag and leave paid fields null with `locked: true`; never send a paid field and rely on the app to hide it. The live stream does the same per subscriber (`LiveHub.teaser`), including Last-Event-ID replay.
+- What is paid is decided on the server, per response: `PaidAccess.premium(userId)` (backed by the SQL function `arion.is_premium`, the single definition). Handlers get the answer as a `Viewer` parameter (`accounts.Viewers` resolves it once per request); features never call `PaidAccess.premium` themselves, which `ArchitectureTest` checks. Mappers take a `premium` flag and leave paid fields null with `locked: true`; never send a paid field and rely on the app to hide it. The live stream does the same per subscriber (`LiveHub.teaser`), including Last-Event-ID replay.
 - A webhook is a hint: verify its signature, skip an event already in `stripe_event`, then fetch the subscription from Stripe and apply that. Never take status from the event body.
 - Stripe calls happen outside DB transactions and never on the event-stream thread.
 

@@ -1,7 +1,6 @@
 package au.arion.events;
 
-import au.arion.accounts.Account;
-import au.arion.accounts.PaidAccess;
+import au.arion.accounts.Viewer;
 import java.io.IOException;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -10,7 +9,6 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -34,22 +32,20 @@ class StreamController {
 
     private final LiveHub hub;
     private final EventRepository events;
-    private final PaidAccess access;
 
-    StreamController(LiveHub hub, EventRepository events, PaidAccess access) {
+    StreamController(LiveHub hub, EventRepository events) {
         this.hub = hub;
         this.events = events;
-        this.access = access;
     }
 
     @GetMapping(path = "/stream", produces = "text/event-stream")
     ResponseEntity<SseEmitter> stream(
             @RequestParam(value = "races", required = false) String races,
             @RequestHeader(value = "Last-Event-ID", required = false) String lastEventId,
-            @AuthenticationPrincipal Account me) {
+            Viewer me) {
         Set<UUID> ids = races(races);
         long after = lastEventId(lastEventId);
-        boolean premium = access.premium(me.id());
+        boolean premium = me.premium();
         // Replay is read before subscribing would lose events committed in between; subscribing
         // first queues them, and the floor drops whatever the replay already sent.
         var emitter = new SseEmitter(TIMEOUT_MS);

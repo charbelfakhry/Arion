@@ -182,7 +182,7 @@ flowchart BT
   billing --> accounts
 ```
 
-  `billing` is a leaf: features ask `accounts.PaidAccess` and closing an account runs every `accounts.AccountClosing`; billing implements both. Taking payments out, or swapping the provider, touches no other package.
+  `billing` is a leaf: features learn who has paid from `accounts.Viewer`, a handler parameter resolved from `accounts.PaidAccess`, and closing an account runs every `accounts.AccountClosing`; billing implements both. Taking payments out, or swapping the provider, touches no other package.
 - **The wire contract** is pinned by real responses in `contract/`: the backend's `ContractTest` records them from a race day built through the feed and the pipeline and fails when the server's shape drifts, and the app's `contract_test.dart` parses each one with its mappers.
 
 The Flutter client mirrors this in four layers. `lib/domain/` holds plain Dart models and the pure live-event reducer. `lib/data/` holds the API client, mappers from JSON to domain models, request DTOs and repositories. `lib/state/` holds the Riverpod notifiers, and the screens sit on top. A selection's pick is a separate, nullable object (`Pick`, `DayPick`), so a screen cannot show a runner the server withheld. `test/architecture_test.dart` checks the import rules between the layers.

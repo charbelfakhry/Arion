@@ -1,7 +1,6 @@
 package au.arion.racing;
 
-import au.arion.accounts.Account;
-import au.arion.accounts.PaidAccess;
+import au.arion.accounts.Viewer;
 import au.arion.racing.RacingDto.Card;
 import au.arion.racing.RacingDto.DaySelections;
 import au.arion.racing.RacingDto.Meeting;
@@ -19,7 +18,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -42,17 +40,11 @@ class RaceController {
     private final RaceDayRepository days;
     private final RaceCardRepository cards;
     private final SelectionRepository inputs;
-    private final PaidAccess access;
 
-    RaceController(
-            RaceDayRepository days,
-            RaceCardRepository cards,
-            SelectionRepository inputs,
-            PaidAccess access) {
+    RaceController(RaceDayRepository days, RaceCardRepository cards, SelectionRepository inputs) {
         this.days = days;
         this.cards = cards;
         this.inputs = inputs;
-        this.access = access;
     }
 
     @GetMapping("/meetings")
@@ -63,9 +55,9 @@ class RaceController {
     }
 
     @GetMapping("/races/{id}")
-    ResponseEntity<Card> race(@PathVariable UUID id, @AuthenticationPrincipal Account me) {
+    ResponseEntity<Card> race(@PathVariable UUID id, Viewer me) {
         var card = cards.card(id, me.id()).orElseThrow(RaceController::notFound);
-        return ok(RacingMapper.card(card, access.premium(me.id())), 5);
+        return ok(RacingMapper.card(card, me.premium()), 5);
     }
 
     @GetMapping("/races/{id}/speedmap")
@@ -78,10 +70,9 @@ class RaceController {
     ResponseEntity<DaySelections> selections(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
                     LocalDate date,
-            @AuthenticationPrincipal Account me) {
+            Viewer me) {
         LocalDate day = day(date);
-        boolean premium = access.premium(me.id());
-        return ok(RacingMapper.daySelections(day, days.selections(day), premium), 30);
+        return ok(RacingMapper.daySelections(day, days.selections(day), me.premium()), 30);
     }
 
     @GetMapping("/results")
