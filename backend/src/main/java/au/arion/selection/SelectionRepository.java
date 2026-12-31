@@ -10,12 +10,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -57,8 +60,19 @@ public class SelectionRepository {
                 (int) leadMinutes);
     }
 
-    /** Everything known about the race; past runs strictly before race day. */
+    /** The race as it stands now. */
     public Optional<Inputs.Race> load(UUID raceId) {
+        return load(raceId, Instant.now());
+    }
+
+    /**
+     * Everything known about the race at {@code cutoff}: past runs strictly before race day, each
+     * runner's latest win price at or before the cutoff (Arion's own observations or the
+     * bookmaker's reported history, whichever is later), and only the scratchings made by then.
+     * Live, at the cutoff, that is the current price; for a race loaded after the fact it is the
+     * price a selection could have seen, never the closing price.
+     */
+    public Optional<Inputs.Race> load(UUID raceId, Instant cutoff) {
         var head =
                 jdbc.query(
                         """
@@ -133,8 +147,16 @@ public class SelectionRepository {
         var runners =
                 jdbc.query(
                         """
-                        SELECT u.runner_id, u.number, h.name::text, u.scratched_at IS NOT NULL, u.barrier, u.weight,
-                               u.claim, p.win, p.open_win, u.early_speed, u.settle_lengths,
+                        SELECT u.runner_id, u.number, h.name::text, (u.scratched_at <= ?) IS TRUE, u.barrier, u.weight,
+                               u.claim,
+                               (SELECT x.win FROM (
+                                  SELECT pt.observed_at AS at, pt.win FROM arion.price_tick pt
+                                  WHERE pt.runner_id = u.runner_id AND pt.observed_at <= ?
+                                  UNION ALL
+                                  SELECT pf.changed_at, pf.win FROM arion.price_fluc pf
+                                  WHERE pf.runner_id = u.runner_id AND pf.changed_at <= ?) x
+                                ORDER BY x.at DESC LIMIT 1),
+                               p.open_win, u.early_speed, u.settle_lengths,
                                u.jockey_starts, u.jockey_wins, u.jockey_places,
                                u.combo_starts, u.combo_wins, u.combo_places, u.horse_id
                         FROM arion.runner u JOIN arion.horse h USING (horse_id)
@@ -160,6 +182,9 @@ public class SelectionRepository {
                                     stats.getOrDefault(id, Map.of()),
                                     runs.getOrDefault(rs.getLong(18), List.of()));
                         },
+                        Timestamp.from(cutoff),
+                        Timestamp.from(cutoff),
+                        Timestamp.from(cutoff),
                         raceId);
         return Optional.of(
                 new Inputs.Race(
@@ -172,6 +197,70 @@ public class SelectionRepository {
                         (String) h[6],
                         (String) h[7],
                         runners));
+    }
+
+    /** How a finished race ended: what settling a pick needs. */
+    public record Finish(
+            boolean abandoned, int placesPaid, Map<UUID, Integer> positions, Set<UUID> scratched) {}
+
+    /** A finished race and its advertised start. */
+    public record FinishedRace(UUID id, Instant start) {}
+
+    /**
+     * Races on these days that are over and whose form was loaded (so the engine had something to
+     * go on): final with a final result, or abandoned. In start order.
+     */
+    public List<FinishedRace> finishedRaces(LocalDate from, LocalDate to) {
+        return jdbc.query(
+                """
+                SELECT r.race_id, r.start_time
+                FROM arion.race r
+                JOIN arion.meeting m USING (meeting_id)
+                LEFT JOIN arion.latest_result lr USING (race_id)
+                WHERE m.meet_date BETWEEN ? AND ?
+                  AND r.form_loaded_at IS NOT NULL
+                  AND (r.status = 'abandoned' OR (r.status = 'final' AND lr.status = 'final'))
+                ORDER BY r.start_time, r.race_id
+                """,
+                (rs, i) ->
+                        new FinishedRace(
+                                rs.getObject(1, UUID.class), rs.getTimestamp(2).toInstant()),
+                from,
+                to);
+    }
+
+    /** The race's final placings, its scratchings at any time, and the places each way pays. */
+    public Optional<Finish> finish(UUID raceId) {
+        var head =
+                jdbc.query(
+                        "SELECT status::text, coalesce(positions_paid, 3) FROM arion.race WHERE race_id = ?",
+                        (rs, i) -> new Object[] {rs.getString(1), rs.getInt(2)},
+                        raceId);
+        if (head.isEmpty()) return Optional.empty();
+        var positions = new HashMap<UUID, Integer>();
+        jdbc.query(
+                """
+                SELECT p.runner_id, p.position
+                FROM arion.latest_result lr
+                JOIN arion.result_place p USING (race_id, revision)
+                WHERE lr.race_id = ?
+                """,
+                rs -> {
+                    positions.put(rs.getObject(1, UUID.class), rs.getInt(2));
+                },
+                raceId);
+        var scratched =
+                new HashSet<>(
+                        jdbc.query(
+                                "SELECT runner_id FROM arion.runner WHERE race_id = ? AND scratched_at IS NOT NULL",
+                                (rs, i) -> rs.getObject(1, UUID.class),
+                                raceId));
+        return Optional.of(
+                new Finish(
+                        "abandoned".equals(head.get(0)[0]),
+                        (int) head.get(0)[1],
+                        positions,
+                        scratched));
     }
 
     public int placesPaid(UUID raceId, int fieldSize) {

@@ -54,12 +54,21 @@ class FeedRepositoryTest {
                 .isEqualTo(runners);
         assertThat(events("runner_accepted")).isEqualTo(runners);
         long ticks = db.count("SELECT count(*) FROM arion.price_tick");
+        long flucs = db.count("SELECT count(*) FROM arion.price_fluc");
         long version = db.count("SELECT version FROM arion.race WHERE race_id = ?", open.id());
         assertThat(ticks).isPositive();
+        // The bookmaker's history, at the times it reports, raising no events of its own.
+        long reported =
+                open.entrants().stream()
+                        .filter(e -> e.number() >= 1 && e.number() <= 40 && e.flucs() != null)
+                        .mapToLong(e -> e.flucs().changes().size())
+                        .sum();
+        assertThat(flucs).isPositive().isEqualTo(reported);
 
         store.saveEvent(open);
         assertThat(db.count("SELECT count(*) FROM arion.domain_event")).isEqualTo(runners);
         assertThat(db.count("SELECT count(*) FROM arion.price_tick")).isEqualTo(ticks);
+        assertThat(db.count("SELECT count(*) FROM arion.price_fluc")).isEqualTo(flucs);
         assertThat(db.count("SELECT version FROM arion.race WHERE race_id = ?", open.id()))
                 .isEqualTo(version);
     }

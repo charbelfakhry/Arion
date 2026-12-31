@@ -326,6 +326,22 @@ public class FeedRepository {
                                 f == null ? null : price(f.nineAm())
                             };
                         }));
+        // The bookmaker's own history, kept so a race can be assessed as it stood at the cutoff.
+        var changes = new ArrayList<Object[]>();
+        for (var en : priced) {
+            if (en.flucs() == null) continue;
+            for (var c : en.flucs().changes()) {
+                if (price(c.win()) != null) {
+                    changes.add(new Object[] {en.id(), e.id(), ts(c.at()), c.win()});
+                }
+            }
+        }
+        jdbc.batchUpdate(
+                """
+                INSERT INTO arion.price_fluc(runner_id, race_id, changed_at, win) VALUES (?,?,?,?)
+                ON CONFLICT DO NOTHING
+                """,
+                changes);
     }
 
     /** A new result revision only when the status or placings differ from the latest one. */

@@ -18,7 +18,7 @@ public class SelectionPipeline {
 
     /** Returns the run id, or -1 when the race is unknown. */
     public long select(UUID raceId, Instant cutoff, boolean publish) {
-        var race = store.load(raceId).orElse(null);
+        var race = store.load(raceId, cutoff).orElse(null);
         if (race == null) return -1;
         int places = store.placesPaid(raceId, race.active().size());
         var settings = Engine.Settings.DEFAULT;

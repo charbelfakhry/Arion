@@ -5,6 +5,9 @@
 #   dev       build, then run with the live Ladbrokes schedule (serves frontend/build/web if built)
 #   test      SQL invariants, every Java test including the DB tests, and a dump/restore check
 #   backfill  run with history backfill: ARION_BACKFILL_DAYS (default 30) past race days
+#   backtest  replay the selection engine over the kept cluster's finished races, as each stood an
+#             hour out, and report how its picks did: ARION_BACKTEST_DAYS (default 180) past days;
+#             the report goes to $ARION_DATA_DIR/backtest.json. Fetches nothing: backfill first
 #   train     fit the race model on the kept cluster's settled assessments and register it
 #   role      role EMAIL USER|ADMIN on the kept cluster: the only way to make an administrator
 #   check     everything CI runs: formatting, test, the ML tests and the web app's checks
@@ -16,7 +19,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mode=${1:-dev}
-case "$mode" in dev|test|backfill|train|role|check|contract) ;; *) echo "Usage: $0 [dev|test|backfill|train|role|check|contract]" >&2; exit 2 ;; esac
+case "$mode" in dev|test|backfill|backtest|train|role|check|contract) ;; *) echo "Usage: $0 [dev|test|backfill|backtest|train|role|check|contract]" >&2; exit 2 ;; esac
 venv=${ARION_VENV:-.local/venv}
 
 if [[ $mode == check ]]; then
@@ -44,8 +47,8 @@ pg=${PG_BIN:-$(pg_config --bindir)}
 [[ -x "$pg/initdb" ]] || { echo "Set PG_BIN to a PostgreSQL bin directory" >&2; exit 1; }
 data=${ARION_DATA_DIR:-}
 [[ $mode == test || $mode == contract ]] && data=""   # tests always start from nothing
-if [[ $mode == train && -z $data ]]; then
-  echo "train needs ARION_DATA_DIR: the cluster that backfill filled" >&2; exit 2
+if [[ ( $mode == train || $mode == backtest ) && -z $data ]]; then
+  echo "$mode needs ARION_DATA_DIR: the cluster that backfill filled" >&2; exit 2
 fi
 if [[ $mode == role ]]; then
   [[ -n $data && $# == 3 && ${3:-} =~ ^(USER|ADMIN)$ ]] || {
@@ -187,14 +190,19 @@ fi
 if [[ $mode == backfill ]]; then
   export ARION_BACKFILL_DAYS=${ARION_BACKFILL_DAYS:-30}
 fi
-if ml_ready; then
+if [[ $mode == backtest ]]; then
+  # A batch run over stored data: no schedule, no stream, no model, no fixed port; exits when done.
+  export ARION_BACKTEST_DAYS=${ARION_BACKTEST_DAYS:-180} ARION_BACKTEST_REPORT="$data/backtest.json"
+  export ARION_JOBS=false ARION_EVENTS=false ARION_BACKFILL_DAYS=0 ARION_PORT=0
+fi
+if [[ $mode != backtest ]] && ml_ready; then
   ARION_ML_TOKEN=$(secret)
   ml_port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
   ARION_ML_PORT=$ml_port ARION_ML_TOKEN=$ARION_ML_TOKEN "$venv/bin/python" -m ml.service \
     > "$temp/ml.log" 2>&1 &
   children="$! $children"
   export ARION_ML_URL="http://127.0.0.1:$ml_port" ARION_ML_TOKEN
-else
+elif [[ $mode != backtest ]]; then
   echo "Model service off: install the ML venv to enable it ($venv, ml/requirements.txt)" >&2
 fi
 # Web push: a VAPID key pair, kept with the data so browser subscriptions survive restarts.

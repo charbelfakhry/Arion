@@ -9,6 +9,7 @@ import au.arion.billing.BillingSettings;
 import au.arion.events.EventSettings;
 import au.arion.feed.FeedSettings;
 import au.arion.jobs.JobSettings;
+import au.arion.selection.BacktestSettings;
 import au.arion.selection.ModelSettings;
 import java.io.IOException;
 import java.util.List;
@@ -62,7 +63,8 @@ class SettingsTest {
                     EventSettings.class,
                     PushSettings.class,
                     ModelSettings.class,
-                    BillingSettings.class);
+                    BillingSettings.class,
+                    BacktestSettings.class);
 
     /** application.yml as shipped, with no env vars set. */
     private static Binder shipped() throws IOException {
@@ -92,6 +94,8 @@ class SettingsTest {
         var billing = bind(binder, BillingSettings.class);
         assertThat(billing.enabled()).isFalse();
         assertThat(billing.publicUrl()).isEqualTo("http://127.0.0.1:8180");
+        // Off unless asked for, and picking at the live schedule's lead.
+        assertThat(bind(binder, BacktestSettings.class)).isEqualTo(new BacktestSettings(0, 60, ""));
     }
 
     /** A key the record does not have would be ignored silently; every shipped key must land. */

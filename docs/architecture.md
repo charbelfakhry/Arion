@@ -109,7 +109,7 @@ flowchart TB
   B --> OUT
 ```
 
-- **No leakage.** Past runs are always before race day; the loader and `FormRepository.saveForm` both enforce it. Published selections are made only before the jump: `selection` is insert-only and unique per race and kind.
+- **No leakage.** Past runs are always before race day; the loader and `FormRepository.saveForm` both enforce it. Prices and scratchings are those known at the cutoff: the loader reads the latest observed (`price_tick`) or bookmaker-reported (`price_fluc`) price at or before it, so backfilled races and the backtest never see a closing price. Published selections are made only before the jump: `selection` is insert-only and unique per race and kind.
 - **Earned trust.** A new model is registered in `shadow`: its scores are stored on each assessment but not blended. It becomes `active` only with at least 2,000 races and a held-out log-loss below the market's (`ml/train.py`). The admin page shows which model is live.
 - **The speed map agrees with the analysis.** `RacingMapper.speedMap` reads the engine's own `Rating.settle` and `Rating.pace`.
 

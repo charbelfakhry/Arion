@@ -88,6 +88,11 @@ arion:
     webhook-secret: ${ARION_STRIPE_WEBHOOK_SECRET:}
     # Where clients reach Arion: Checkout and the billing portal send them back here.
     public-url: ${ARION_PUBLIC_URL:http://127.0.0.1:8180}
+  backtest:
+    # ./scripts/local.sh backtest: replay the engine over this many finished days, then exit.
+    days: ${ARION_BACKTEST_DAYS:0}
+    lead-minutes: ${arion.jobs.selection-lead-minutes}
+    report: ${ARION_BACKTEST_REPORT:}
   ml:
     url: ${ARION_ML_URL:}
     token: ${ARION_ML_TOKEN:}

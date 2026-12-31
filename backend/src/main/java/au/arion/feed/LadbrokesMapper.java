@@ -6,6 +6,7 @@ import au.arion.feed.Feed.Event;
 import au.arion.feed.Feed.Flucs;
 import au.arion.feed.Feed.Meeting;
 import au.arion.feed.Feed.Placing;
+import au.arion.feed.Feed.PriceChange;
 import au.arion.feed.Feed.RaceRef;
 import au.arion.feed.Feed.Record;
 import au.arion.feed.Feed.Status;
@@ -15,6 +16,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.TreeMap;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import tools.jackson.databind.JsonNode;
@@ -143,7 +145,8 @@ public final class LadbrokesMapper {
                         price(fl.path("open"), "fluc"),
                         price(fl.path("high"), "fluc"),
                         price(fl.path("low"), "fluc"),
-                        price(fl.path("nine_am"), "fluc")),
+                        price(fl.path("nine_am"), "fluc"),
+                        changes(fl)),
                 jockey == null
                         ? null
                         : record(r.path("jockey_past_performances").path("last_50_starts")),
@@ -223,6 +226,37 @@ public final class LadbrokesMapper {
     static Integer positive(JsonNode n, String field) {
         var v = n.path(field);
         return v.isNumber() && v.asInt() > 0 ? v.asInt() : null;
+    }
+
+    /**
+     * The open and the last six win-price changes with their reported times, oldest first, one per
+     * time. Placeholders (no price, or the year-1 time the feed sends for "none") are dropped.
+     */
+    static List<PriceChange> changes(JsonNode flucs) {
+        var byTime = new TreeMap<Instant, BigDecimal>();
+        var points = new ArrayList<JsonNode>();
+        points.add(flucs.path("open"));
+        flucs.path("last_six").forEach(points::add);
+        for (var p : points) {
+            var at = timestamp(p, "timestamp");
+            var win = price(p, "fluc");
+            if (at != null && win != null) byTime.put(at, win);
+        }
+        return byTime.entrySet().stream()
+                .map(e -> new PriceChange(e.getKey(), e.getValue()))
+                .toList();
+    }
+
+    /** An ISO time, or null when absent, unparsable or before 2000 (the feed's "no time"). */
+    static Instant timestamp(JsonNode n, String field) {
+        var v = text(n, field);
+        if (v == null) return null;
+        try {
+            var t = Instant.parse(v);
+            return t.isBefore(Instant.parse("2000-01-01T00:00:00Z")) ? null : t;
+        } catch (java.time.format.DateTimeParseException e) {
+            return null;
+        }
     }
 
     static Instant epoch(JsonNode n, String field) {

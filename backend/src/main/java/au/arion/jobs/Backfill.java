@@ -16,10 +16,10 @@ import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Component;
 
 /**
- * Builds training history: walks back over finished race days, loading each race with its form and
- * result, and assesses it at the usual cutoff without publishing. Resumable: a finished day is
- * recorded in job_run and skipped next time. Form is cut at race day, so no run leaks in; the
- * market view is the final price rather than the price an hour out, which the model is told.
+ * Builds training history: walks back over finished race days, loading each race with its form,
+ * result and the bookmaker's price history, and assesses it at the usual cutoff without publishing.
+ * Resumable: a finished day is recorded in job_run and skipped next time. Nothing after the cutoff
+ * leaks in: form is cut at race day, and prices and scratchings are those known at the cutoff.
  */
 @Component
 class Backfill {
@@ -34,6 +34,7 @@ class Backfill {
     private final JobRepository jobs;
     private final TaskExecutor executor;
     private final int days;
+    private final Duration lead;
 
     Backfill(
             LadbrokesClient client,
@@ -50,6 +51,7 @@ class Backfill {
         this.jobs = jobs;
         this.executor = executor;
         this.days = settings.backfillDays();
+        this.lead = Duration.ofMinutes(settings.selectionLeadMinutes());
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -84,7 +86,7 @@ class Backfill {
                 feed.saveEvent(event);
                 if (event.status() != au.arion.feed.Feed.Status.FINAL) continue;
                 client.form(id).ifPresent(f -> form.saveForm(id, day, f));
-                pipeline.select(id, event.advertisedStart().minus(Duration.ofHours(1)), false);
+                pipeline.select(id, event.advertisedStart().minus(lead), false);
                 assessed++;
             } catch (RuntimeException e) {
                 failed++;

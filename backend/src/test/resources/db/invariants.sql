@@ -226,4 +226,21 @@ SELECT pg_temp.rejects('a webhook event is applied once', $$
   INSERT INTO arion.stripe_event(event_id, type) VALUES ('evt_Test1', 'customer.subscription.updated')
 $$, '23505');
 
+-- The bookmaker's price history: append-only, real prices, no events.
+INSERT INTO price_fluc(runner_id, race_id, changed_at, win)
+VALUES ('00000000-0000-0000-0000-0000000000c1', (SELECT race_id FROM runner
+        WHERE runner_id = '00000000-0000-0000-0000-0000000000c1'), now() - interval '2 hours', 5.5);
+SELECT pg_temp.ok('the app records a reported price change');
+SELECT pg_temp.rejects('a reported price is a real price', $$
+  INSERT INTO arion.price_fluc(runner_id, race_id, changed_at, win)
+  SELECT runner_id, race_id, now(), 1.0 FROM arion.runner LIMIT 1
+$$, '23514');
+SELECT pg_temp.rejects('a reported price change is never rewritten', $$
+  UPDATE arion.price_fluc SET win = 9.0
+$$, '42501');
+SELECT pg_temp.rejects('app cannot forge observed price history', $$
+  INSERT INTO arion.price_tick(runner_id, race_id, observed_at, win)
+  SELECT runner_id, race_id, now() - interval '1 day', 2.0 FROM arion.runner LIMIT 1
+$$, '42501');
+
 SELECT 'invariants: ' || count(*) || ' passed' FROM passed;

@@ -1,8 +1,10 @@
 package au.arion.selection;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 
 import au.arion.TestDatabase;
+import au.arion.analysis.Inputs;
 import au.arion.feed.Feed;
 import au.arion.feed.FeedRepository;
 import au.arion.feed.FormGuideMapper;
@@ -145,25 +147,7 @@ class SelectionPipelineTest {
                         new Feed.Placing(top, 1, BigDecimal.ZERO),
                         new Feed.Placing(others.get(0).id(), 2, BigDecimal.ONE),
                         new Feed.Placing(others.get(1).id(), 3, new BigDecimal("2.5")));
-        var fin =
-                new Feed.Event(
-                        open.id(),
-                        open.meetingId(),
-                        open.meetingName(),
-                        open.number(),
-                        open.name(),
-                        Feed.Status.FINAL,
-                        open.advertisedStart(),
-                        open.advertisedStart(),
-                        open.distance(),
-                        open.trackCondition(),
-                        open.rail(),
-                        open.prizeTotal(),
-                        3,
-                        null,
-                        open.entrants(),
-                        results,
-                        List.of());
+        var fin = finished(results);
         assertThat(store.settle(open.id())).isZero();
         feed.saveEvent(fin);
         long published =
@@ -175,6 +159,93 @@ class SelectionPipelineTest {
                         "SELECT s.units FROM arion.selection_settlement s JOIN arion.selection x USING (selection_id) WHERE x.kind = 'top'",
                         BigDecimal.class);
         assertThat(units).isEqualByComparingTo(price.subtract(BigDecimal.ONE));
+    }
+
+    /** The race run and won, as the feed reports a final result. */
+    private Feed.Event finished(List<Feed.Placing> results) {
+        return new Feed.Event(
+                open.id(),
+                open.meetingId(),
+                open.meetingName(),
+                open.number(),
+                open.name(),
+                Feed.Status.FINAL,
+                open.advertisedStart(),
+                open.advertisedStart(),
+                open.distance(),
+                open.trackCondition(),
+                open.rail(),
+                open.prizeTotal(),
+                3,
+                null,
+                open.entrants(),
+                results,
+                List.of());
+    }
+
+    private static Inputs.Runner number(Inputs.Race race, int n) {
+        return race.runners().stream().filter(r -> r.number() == n).findFirst().orElseThrow();
+    }
+
+    private Inputs.Race at(String instant) {
+        return store.load(open.id(), Instant.parse(instant)).orElseThrow();
+    }
+
+    /**
+     * The fixture's runner 1 opened at 9.5 on the 28th, went 10, then 12 and back to 10 a second
+     * apart on the 29th. Arion itself first saw the race today, after all of that.
+     */
+    @Test
+    void theInputsAreThoseKnownAtTheCutoff() {
+        assertThat(number(at("2026-12-28T00:00:00Z"), 1).winPrice()).isNull();
+        assertThat(number(at("2026-12-29T00:00:00Z"), 1).winPrice()).isEqualTo(10.0);
+        assertThat(number(at("2026-12-29T06:16:48.500Z"), 1).winPrice()).isEqualTo(12.0);
+        assertThat(number(store.load(open.id()).orElseThrow(), 1).winPrice()).isEqualTo(10.0);
+
+        // Scratched at the jump: still running an hour before it.
+        db.owner.update(
+                "UPDATE arion.runner SET scratched_at = ? WHERE race_id = ? AND number = 2",
+                java.sql.Timestamp.from(open.advertisedStart()),
+                open.id());
+        var hourOut =
+                store.load(open.id(), open.advertisedStart().minusSeconds(3600)).orElseThrow();
+        assertThat(number(hourOut, 2).scratched()).isFalse();
+        assertThat(number(store.load(open.id()).orElseThrow(), 2).scratched()).isTrue();
+    }
+
+    @Test
+    void theBacktestSettlesPicksAsPublishedSelectionsSettle() {
+        Instant cutoff = open.advertisedStart().minusSeconds(3600);
+        pipeline.select(open.id(), cutoff, true);
+        UUID top =
+                db.app.queryForObject(
+                        "SELECT runner_id FROM arion.selection WHERE race_id = ? AND kind = 'top'",
+                        UUID.class,
+                        open.id());
+        var others =
+                open.entrants().stream()
+                        .filter(e -> !e.scratched() && !e.id().equals(top))
+                        .toList();
+        feed.saveEvent(
+                finished(
+                        List.of(
+                                new Feed.Placing(others.get(0).id(), 1, BigDecimal.ZERO),
+                                new Feed.Placing(top, 2, new BigDecimal("0.5")),
+                                new Feed.Placing(others.get(1).id(), 3, BigDecimal.ONE))));
+        int settled = store.settle(open.id());
+        BigDecimal units =
+                db.app.queryForObject(
+                        "SELECT sum(units) FROM arion.selection_settlement", BigDecimal.class);
+
+        var backtest = new Backtest(store, MAPPER, new BacktestSettings(1, 60, ""), null);
+        LocalDate day = store.load(open.id()).orElseThrow().date();
+        var report = backtest.run(day, day);
+
+        assertThat(report.races()).isEqualTo(1);
+        assertThat(report.all().bets()).isEqualTo(settled);
+        assertThat(report.all().units()).isCloseTo(units.doubleValue(), within(1e-6));
+        assertThat(report.favourite().bets()).isEqualTo(1);
+        assertThat(db.count("SELECT count(*) FROM arion.selection")).isEqualTo(settled);
     }
 
     @Test

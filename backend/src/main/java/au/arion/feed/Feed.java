@@ -68,7 +68,23 @@ public final class Feed {
     /** Starts, wins and top-three finishes. */
     public record Record(int starts, int wins, int places) {}
 
-    public record Flucs(BigDecimal open, BigDecimal high, BigDecimal low, BigDecimal nineAm) {}
+    /**
+     * The bookmaker's price summary, and its record of recent win-price changes ({@code changes},
+     * oldest first: the open and the last six, as reported, with the times it gives).
+     */
+    public record Flucs(
+            BigDecimal open,
+            BigDecimal high,
+            BigDecimal low,
+            BigDecimal nineAm,
+            List<PriceChange> changes) {
+        public Flucs {
+            changes = changes == null ? List.of() : List.copyOf(changes);
+        }
+    }
+
+    /** A win price the bookmaker reports as set at {@code at}. */
+    public record PriceChange(Instant at, BigDecimal win) {}
 
     public record Entrant(
             UUID id,

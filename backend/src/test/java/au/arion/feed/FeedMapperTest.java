@@ -148,4 +148,36 @@ class FeedMapperTest {
                 "{\"a\":\"}{\",\"b\":{\"c\":1}}",
                 FormGuideMapper.balancedObjectAfter(s, "\"race\":"));
     }
+
+    @Test
+    void priceChangesKeepTheirReportedTimesOldestFirst() {
+        var flucs =
+                MAPPER.readTree(
+                        """
+                        {"open": {"timestamp": "2026-12-22T02:43:35Z", "fluc": 35},
+                         "last_six": [
+                           {"timestamp": "2026-12-24T02:00:29Z", "fluc": 31},
+                           {"timestamp": "2026-12-22T02:43:35Z", "fluc": 35},
+                           {"timestamp": "2026-12-24T01:58:14.5Z", "fluc": 26},
+                           {"timestamp": "0001-01-01T00:00:00Z", "fluc": 9},
+                           {"timestamp": "2026-12-24T02:01:00Z", "fluc": 0},
+                           {"timestamp": "not a time", "fluc": 7}]}
+                        """);
+        var changes = LadbrokesMapper.changes(flucs);
+        assertEquals(3, changes.size());
+        assertEquals(java.time.Instant.parse("2026-12-22T02:43:35Z"), changes.get(0).at());
+        assertEquals(new BigDecimal("35"), changes.get(0).win());
+        assertEquals(new BigDecimal("26"), changes.get(1).win());
+        assertEquals(new BigDecimal("31"), changes.get(2).win());
+        assertTrue(LadbrokesMapper.changes(MAPPER.readTree("{}")).isEmpty());
+    }
+
+    @Test
+    void anEventCarriesEachRunnersPriceHistory() {
+        var event = LadbrokesMapper.event(json("event_open.json"));
+        var first =
+                event.entrants().stream().filter(e -> e.number() == 1).findFirst().orElseThrow();
+        assertEquals(4, first.flucs().changes().size());
+        assertEquals(new BigDecimal("9.5"), first.flucs().changes().get(0).win());
+    }
 }

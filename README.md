@@ -8,7 +8,7 @@ Arion is a race-analysis product for Australian thoroughbred racing. It loads ca
 | `frontend/` | Flutter Web with Riverpod: the "Night Meet" client |
 | `ml/` | Python race model: training and scoring service |
 | `contract/` | Real API responses that both the backend and the app test against |
-| `scripts/local.sh` | Local stack: `dev`, `test`, `check`, `backfill`, `train`, `contract` |
+| `scripts/local.sh` | Local stack: `dev`, `test`, `check`, `backfill`, `backtest`, `train`, `contract` |
 
 The design, with diagrams of the data flow, engine, events, schema and security, is in [docs/architecture.md](docs/architecture.md).
 
@@ -85,6 +85,7 @@ export PG_BIN=/path/to/postgresql/bin
 ./scripts/local.sh dev        # live schedule on a throwaway database, http://127.0.0.1:8180 (rebuilds the web app when it changed)
 export ARION_DATA_DIR=$HOME/.arion   # keep the cluster between runs
 ARION_BACKFILL_DAYS=60 ./scripts/local.sh backfill
+./scripts/local.sh backtest   # replay the engine over the kept races as each stood an hour out; writes $ARION_DATA_DIR/backtest.json
 ./scripts/local.sh train      # fit and register the model; dev and backfill start its service
 ./scripts/local.sh role you@example.com ADMIN   # make an administrator on the kept cluster
 ```

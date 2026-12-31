@@ -67,7 +67,8 @@ Put new code in the feature package it belongs to. Don't add `controller/`, `ser
 - `src/test/resources/db/invariants.sql` asserts constraints, triggers and grants as `arion_app`. Extend it with every schema change.
 
 **Data integrity rules for analysis.**
-- Inputs are what was knowable at the cutoff. Past runs are always `run_date < race day`. The loader and `FormRepository.saveForm` both enforce this.
+- Inputs are what was knowable at the cutoff. Past runs are always `run_date < race day`; the loader and `FormRepository.saveForm` both enforce this. `SelectionRepository.load(race, cutoff)` takes each runner's latest price at or before the cutoff (Arion's `price_tick` or the bookmaker's reported `price_fluc`) and only the scratchings made by then, so a race loaded after the fact is assessed as it stood, never on its closing price.
+- `Backtest` (`./scripts/local.sh backtest`) replays the engine over stored races at the cutoff and settles its picks with `Settlement`, the same rules as `SelectionRepository.settle`; `SelectionPipelineTest` checks the two agree. It writes nothing.
 - Published selections are only ever made before the jump (`selection` is insert-only and unique per race and kind). Backfill assesses without publishing.
 - Form-guide content is licensed. Store figures and records, and never republish raw comments or form text.
 
