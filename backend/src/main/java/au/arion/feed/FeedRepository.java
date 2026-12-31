@@ -1,34 +1,35 @@
 package au.arion.feed;
 
-import au.arion.analysis.SpeedFigure;
+import static au.arion.feed.FeedValues.between;
+import static au.arion.feed.FeedValues.country;
+import static au.arion.feed.FeedValues.norm;
+import static au.arion.feed.FeedValues.price;
+import static au.arion.feed.FeedValues.rows;
+import static au.arion.feed.FeedValues.signature;
+import static au.arion.feed.FeedValues.ts;
+import static au.arion.feed.FeedValues.validDistance;
+
 import au.arion.feed.Feed.Entrant;
 import au.arion.feed.Feed.Event;
-import au.arion.feed.Feed.FormRace;
-import au.arion.feed.Feed.FormRunner;
 import au.arion.feed.Feed.Meeting;
-import au.arion.feed.Feed.PastRun;
-import au.arion.feed.Feed.Placing;
-import java.math.BigDecimal;
-import java.sql.Timestamp;
 import java.time.Instant;
-import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collection;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
-import java.util.function.Function;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * Writes parsed feed data. One transaction per call, so a race is never half-written; every upsert
- * skips rows that have not changed, so polling costs no writes, triggers or events when nothing
- * moved.
+ * Writes meetings and race events: the field, prices, results and dividends. One transaction per
+ * call, so a race is never half-written; every upsert skips rows that have not changed, so polling
+ * costs no writes, triggers or events when nothing moved. The form guide is {@link
+ * FormRepository}'s.
  */
 @Repository
 public class FeedRepository {
@@ -144,15 +145,15 @@ public class FeedRepository {
             paid,
             e.protest()
         };
-        var args = new ArrayList<Object>(java.util.Arrays.asList(values));
+        var args = new ArrayList<Object>(Arrays.asList(values));
         args.add(e.id());
         for (var v : values) args.add(v);
         return args.toArray();
     }
 
     /**
-     * Serialises writers of one race (the poller, the daily load and the selection job can meet on
-     * it); other races are unaffected. A race not yet loaded is simply not locked.
+     * Serialises writers of one race (the poller, the daily load, the form load and the selection
+     * job can meet on it); other races are unaffected. A race not yet loaded is simply not locked.
      */
     private void lock(UUID raceId) {
         jdbc.query("SELECT 1 FROM arion.race WHERE race_id = ? FOR UPDATE", rs -> {}, raceId);
@@ -262,11 +263,11 @@ public class FeedRepository {
         jdbc.query(
                 select,
                 rs -> {
-                    out.put(rs.getString(1).toLowerCase(java.util.Locale.ROOT), rs.getLong(2));
+                    out.put(rs.getString(1).toLowerCase(Locale.ROOT), rs.getLong(2));
                 },
                 (Object) array);
         var keyed = new HashMap<String, Long>();
-        for (var n : wanted) keyed.put(n, out.get(n.toLowerCase(java.util.Locale.ROOT)));
+        for (var n : wanted) keyed.put(n, out.get(n.toLowerCase(Locale.ROOT)));
         return keyed;
     }
 
@@ -372,16 +373,6 @@ public class FeedRepository {
                                 }));
     }
 
-    static String signature(List<Placing> places) {
-        return places.stream()
-                .sorted(
-                        java.util.Comparator.comparingInt(Placing::position)
-                                .thenComparing(p -> p.entrant().toString()))
-                .map(p -> p.entrant() + ":" + p.position())
-                .reduce((a, b) -> a + "," + b)
-                .orElse("");
-    }
-
     private void saveDividends(Event e) {
         if (e.dividends().isEmpty()) return;
         jdbc.batchUpdate(
@@ -403,248 +394,5 @@ public class FeedRepository {
                                     d.positions(),
                                     d.amount()
                                 }));
-    }
-
-    /**
-     * The form guide for a race: the class, each horse's identity and details, its past runs before
-     * {@code raceDate} with speed figures, and its records.
-     */
-    public void saveForm(UUID raceId, LocalDate raceDate, FormRace form) {
-        tx.executeWithoutResult(
-                s -> {
-                    lock(raceId);
-                    var runners = new HashMap<Integer, Object[]>();
-                    jdbc.query(
-                            "SELECT number, runner_id, horse_id FROM arion.runner WHERE race_id = ?",
-                            rs -> {
-                                runners.put(
-                                        rs.getInt(1),
-                                        new Object[] {rs.getObject(2, UUID.class), rs.getLong(3)});
-                            },
-                            raceId);
-                    var runs = new ArrayList<Object[]>();
-                    var stats = new ArrayList<Object[]>();
-                    var touched = new ArrayList<UUID>();
-                    for (var fr : form.runners()) {
-                        var row = runners.get(fr.number());
-                        if (row == null) continue;
-                        UUID runner = (UUID) row[0];
-                        long horse = identify(runner, (long) row[1], fr);
-                        jdbc.update(
-                                """
-                                UPDATE arion.runner SET early_speed = ?, rating = ?, handicap_rating = ?
-                                WHERE runner_id = ? AND (early_speed, rating, handicap_rating) IS DISTINCT FROM (?, ?, ?)
-                                """,
-                                between(fr.earlySpeed(), 0, 10),
-                                smallint(fr.rating()),
-                                smallint(fr.handicapRating()),
-                                runner,
-                                between(fr.earlySpeed(), 0, 10),
-                                smallint(fr.rating()),
-                                smallint(fr.handicapRating()));
-                        for (var run : fr.runs()) {
-                            if (!run.date().isBefore(raceDate) || !validDistance(run.distance()))
-                                continue;
-                            runs.add(pastRunRow(horse, run));
-                        }
-                        touched.add(runner);
-                        for (var st : fr.stats()) {
-                            if (st.starts() < 0 || st.wins() < 0 || st.wins() > st.starts())
-                                continue;
-                            stats.add(
-                                    new Object[] {
-                                        runner,
-                                        st.type(),
-                                        st.starts(),
-                                        st.wins(),
-                                        Math.max(0, st.seconds()),
-                                        Math.max(0, st.thirds())
-                                    });
-                        }
-                    }
-                    jdbc.batchUpdate(
-                            """
-                            INSERT INTO arion.past_run(horse_id, run_date, track, race_no, distance, race_class,
-                              track_condition, finish, starters, margin, time_ran, winner_time, sectional_600, in_run,
-                              starting_price, weight, barrier, jockey, trial, speed_figure)
-                            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-                            ON CONFLICT (horse_id, run_date, track, race_no) DO UPDATE SET
-                              distance = EXCLUDED.distance, race_class = EXCLUDED.race_class,
-                              track_condition = EXCLUDED.track_condition, finish = EXCLUDED.finish,
-                              starters = EXCLUDED.starters, margin = EXCLUDED.margin, time_ran = EXCLUDED.time_ran,
-                              winner_time = EXCLUDED.winner_time, sectional_600 = EXCLUDED.sectional_600,
-                              in_run = EXCLUDED.in_run, starting_price = EXCLUDED.starting_price,
-                              weight = EXCLUDED.weight, barrier = EXCLUDED.barrier, jockey = EXCLUDED.jockey,
-                              trial = EXCLUDED.trial, speed_figure = EXCLUDED.speed_figure
-                            WHERE (past_run.finish, past_run.margin, past_run.time_ran, past_run.winner_time,
-                                   past_run.speed_figure, past_run.track_condition, past_run.weight)
-                              IS DISTINCT FROM (EXCLUDED.finish, EXCLUDED.margin, EXCLUDED.time_ran,
-                                   EXCLUDED.winner_time, EXCLUDED.speed_figure, EXCLUDED.track_condition,
-                                   EXCLUDED.weight)
-                            """,
-                            dedupe(runs));
-                    if (!touched.isEmpty()) {
-                        jdbc.update(
-                                "DELETE FROM arion.runner_stat WHERE runner_id = ANY(?)",
-                                (Object) touched.toArray(UUID[]::new));
-                    }
-                    jdbc.batchUpdate(
-                            "INSERT INTO arion.runner_stat(runner_id, stat_type, starts, wins, seconds, thirds) VALUES (?,?,?,?,?,?) ON CONFLICT DO NOTHING",
-                            stats);
-                    jdbc.update(
-                            "UPDATE arion.race SET race_class = coalesce(?, race_class), form_loaded_at = clock_timestamp() WHERE race_id = ?",
-                            form.raceClass(),
-                            raceId);
-                });
-    }
-
-    /**
-     * Settles the runner's horse by its form-guide id: reuses the horse already known by that id,
-     * else adopts the provisional horse, else creates one. Returns the horse id now on the runner.
-     */
-    private long identify(UUID runner, long current, FormRunner fr) {
-        if (fr.horseId() == null || fr.horseId().isBlank()) return current;
-        var known =
-                jdbc.query(
-                        "SELECT horse_id FROM arion.horse WHERE source_id = ?",
-                        (rs, i) -> rs.getLong(1),
-                        fr.horseId());
-        long horse;
-        if (!known.isEmpty()) {
-            horse = known.get(0);
-        } else {
-            int adopted =
-                    jdbc.update(
-                            "UPDATE arion.horse SET source_id = ? WHERE horse_id = ? AND source_id IS NULL",
-                            fr.horseId(),
-                            current);
-            horse =
-                    adopted == 1
-                            ? current
-                            : jdbc.queryForObject(
-                                    """
-                                    INSERT INTO arion.horse(source_id, name) VALUES (?,?)
-                                    ON CONFLICT (source_id) DO UPDATE SET source_id = EXCLUDED.source_id
-                                    RETURNING horse_id
-                                    """,
-                                    Long.class,
-                                    fr.horseId(),
-                                    fr.name());
-        }
-        jdbc.update(
-                """
-                UPDATE arion.horse SET name = coalesce(?, name), country = ?, sex = ?, foaled = ?, sire = ?, dam = ?
-                WHERE horse_id = ? AND (name::text, country, sex, foaled, sire, dam)
-                  IS DISTINCT FROM (coalesce(?, name::text), ?, ?, ?, ?, ?)
-                """,
-                fr.name(),
-                fr.country(),
-                fr.sex(),
-                fr.foaled(),
-                fr.sire(),
-                fr.dam(),
-                horse,
-                fr.name(),
-                fr.country(),
-                fr.sex(),
-                fr.foaled(),
-                fr.sire(),
-                fr.dam());
-        if (horse != current) {
-            jdbc.update("UPDATE arion.runner SET horse_id = ? WHERE runner_id = ?", horse, runner);
-        }
-        return horse;
-    }
-
-    static Object[] pastRunRow(long horse, PastRun r) {
-        Double figure =
-                SpeedFigure.of(
-                        r.distance(),
-                        d(r.timeRan()),
-                        d(r.winnerTime()),
-                        r.finish(),
-                        d(r.margin()),
-                        r.condition(),
-                        d(r.weight()),
-                        SpeedFigure.Calibration.DEFAULT);
-        return new Object[] {
-            horse,
-            r.date(),
-            r.track(),
-            r.raceNo(),
-            r.distance(),
-            r.raceClass(),
-            r.condition(),
-            r.finish() == null || r.finish() < 0 ? null : r.finish(),
-            r.starters() == null || r.starters() < 0 ? null : r.starters(),
-            r.margin() == null || r.margin().signum() < 0 ? null : r.margin(),
-            positive(r.timeRan()),
-            positive(r.winnerTime()),
-            r.sectional600(),
-            r.inRun(),
-            r.startingPrice(),
-            between(r.weight(), 40, 80),
-            r.barrier(),
-            r.jockey(),
-            r.trial(),
-            figure
-        };
-    }
-
-    /** The form can list the same start twice; the batch must not hit one key twice. */
-    static List<Object[]> dedupe(List<Object[]> runs) {
-        var seen = new java.util.LinkedHashMap<List<Object>, Object[]>();
-        for (var r : runs) seen.put(List.of(r[0], r[1], r[2], r[3]), r);
-        return new ArrayList<>(seen.values());
-    }
-
-    static String norm(String name) {
-        if (name == null) return null;
-        String n = name.strip().replaceAll("\\s+", " ");
-        return n.isEmpty() ? null : n;
-    }
-
-    private static String country(String c) {
-        return c == null || !c.matches("[A-Z]{2,3}") ? "AUS" : c;
-    }
-
-    private static boolean validDistance(int d) {
-        return d >= 300 && d <= 7500;
-    }
-
-    private static Integer between(Integer v, int lo, int hi) {
-        return v == null || v < lo || v > hi ? null : v;
-    }
-
-    private static BigDecimal between(BigDecimal v, int lo, int hi) {
-        return v == null
-                        || v.compareTo(BigDecimal.valueOf(lo)) < 0
-                        || v.compareTo(BigDecimal.valueOf(hi)) > 0
-                ? null
-                : v;
-    }
-
-    private static Integer smallint(Integer v) {
-        return between(v, -32768, 32767);
-    }
-
-    private static BigDecimal positive(BigDecimal v) {
-        return v == null || v.signum() <= 0 ? null : v;
-    }
-
-    private static BigDecimal price(BigDecimal v) {
-        return v == null || v.compareTo(BigDecimal.ONE) <= 0 ? null : v;
-    }
-
-    private static Double d(BigDecimal v) {
-        return v == null ? null : v.doubleValue();
-    }
-
-    private static Timestamp ts(Instant i) {
-        return i == null ? null : Timestamp.from(i);
-    }
-
-    static <T> List<Object[]> rows(Collection<T> items, Function<T, Object[]> row) {
-        return items.stream().map(row).filter(Objects::nonNull).toList();
     }
 }

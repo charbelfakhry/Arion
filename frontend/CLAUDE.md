@@ -16,12 +16,12 @@ flutter build web --release --no-web-resources-cdn   # what the launcher and CI 
 
 | Layer | Path | Owns |
 |---|---|---|
-| Domain | `lib/domain/` | Plain Dart, no Flutter and no JSON: immutable models with display rules as getters (`racing.dart`, `client.dart`), typed live events and the pure `applyEvents` reducer (`live.dart`), and `ApiException` (`errors.dart`) |
+| Domain | `lib/domain/` | Plain Dart, no Flutter and no JSON: immutable models with display rules as getters (`racing.dart` exports the race-day models: `racing_terms`, `runner`, `race_card`, `race_day`, `speed_map`; and `client.dart`), typed live events and the pure `applyEvents` reducer (`live.dart`), and `ApiException` (`errors.dart`) |
 | Data | `lib/data/` | All I/O. `api.dart` (the one HTTP client: 8 s timeout, CSRF echo), `json.dart` (the checked reader `J`), **mappers** from API JSON to domain models (`racing_mapper.dart`, `client_mapper.dart`, `live_mapper.dart`), **request DTOs** (`requests.dart`, mirroring the server's), **repositories** (`repositories.dart`, the only network I/O), and the browser boundary `browser.dart` (web `browser_web.dart`, stub `browser_stub.dart`: cookies, EventSource, push) |
 | State | `lib/state/` | Riverpod providers and notifiers over the repositories, one file per feature (`session`, `race_day`, `live`, `alerts`, `blackbook`, `account`, `billing`), wired in `core.dart`. Screens import the barrel `state/providers.dart` |
 | Presentation | `lib/style/tokens.dart` | Design tokens and the theme: `Palette`, `Typo` (Space Grotesk, tabular figures), `Space`, `Radii`, `Motion`, `Layout` (850 px breakpoint, `inset`). **The only place** colours and text styles are defined |
 | | `lib/common/` | Shared widgets (`ArionMark`, `Panel`, `Tag`, `Sparkline`, `ProbabilityBar`, `AsyncBody`, `PageWidth`), `race_bits.dart` (`Countdown`, `DayPicker`, `Saddlecloth`) and pure `format.dart` |
-| | `lib/<feature>/` | One folder per screen: `today/`, `race/` (`race_screen`, `runner_row` with `PriceFlash`, `speed_map` with the pure `layoutSpeedMap`, `analysis_panel`, `follow_sheet`), `selections/`, `results/`, `blackbook/`, `alerts/`, `account/`, `admin/` |
+| | `lib/<feature>/` | One folder per screen: `today/`, `race/` (`race_screen`, `runner_row` with `PriceFlash`, `speed_map` with the pure `layoutSpeedMap`, `analysis_panel`, `selection_card`, `result_panel`, `follow_sheet`), `selections/`, `results/`, `blackbook/`, `alerts/`, `account/`, `admin/` |
 | | `lib/app.dart`, `lib/navigation.dart` | Routes (hash URLs: `/`, `/selections`, …, `/races/<id>`), the sign-in gate, the shell (bottom bar or rail) and alert toasts |
 | | `web/push-sw.js` | The web-push service worker, and the only one: `web/flutter_bootstrap.js` leaves out Flutter's deprecated worker, which would unregister it |
 

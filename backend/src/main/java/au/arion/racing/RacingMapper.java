@@ -2,12 +2,12 @@ package au.arion.racing;
 
 import au.arion.analysis.Inputs;
 import au.arion.analysis.Rating;
-import au.arion.racing.RaceRepository.CardRows;
-import au.arion.racing.RaceRepository.DayResults;
-import au.arion.racing.RaceRepository.DaySelectionRow;
-import au.arion.racing.RaceRepository.DividendRow;
-import au.arion.racing.RaceRepository.MeetingRaceRow;
-import au.arion.racing.RaceRepository.RunnerRow;
+import au.arion.racing.RaceRows.CardRows;
+import au.arion.racing.RaceRows.DayResults;
+import au.arion.racing.RaceRows.DaySelectionRow;
+import au.arion.racing.RaceRows.DividendRow;
+import au.arion.racing.RaceRows.MeetingRaceRow;
+import au.arion.racing.RaceRows.RunnerRow;
 import au.arion.racing.RacingDto.Analysis;
 import au.arion.racing.RacingDto.Assessment;
 import au.arion.racing.RacingDto.Card;
@@ -238,7 +238,7 @@ final class RacingMapper {
         Map<UUID, List<ResultPlace>> places =
                 group(
                         d.places(),
-                        RaceRepository.DayPlaceRow::raceId,
+                        RaceRows.DayPlaceRow::raceId,
                         p ->
                                 new ResultPlace(
                                         p.position(),

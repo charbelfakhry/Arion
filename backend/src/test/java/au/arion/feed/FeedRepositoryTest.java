@@ -21,12 +21,14 @@ class FeedRepositoryTest {
     static final LocalDate DAY = LocalDate.of(2026, 12, 30);
     TestDatabase db;
     FeedRepository store;
+    FormRepository forms;
     Event open;
 
     @BeforeEach
     void setUp() {
         db = TestDatabase.fresh();
         store = new FeedRepository(db.app, db.tx);
+        forms = new FormRepository(db.app, db.tx);
         store.saveMeetings(LadbrokesMapper.meetings(FeedMapperTest.json("meetings.json")));
         open = LadbrokesMapper.event(FeedMapperTest.json("event_open.json"));
     }
@@ -81,7 +83,7 @@ class FeedRepositoryTest {
         var form =
                 FormGuideMapper.page(
                         FeedMapperTest.fixture("form_page.html"), FeedMapperTest.MAPPER);
-        store.saveForm(open.id(), DAY, form);
+        forms.saveForm(open.id(), DAY, form);
 
         assertThat(db.count("SELECT count(*) FROM arion.horse")).isEqualTo(horses);
         assertThat(db.count("SELECT count(*) FROM arion.horse WHERE source_id IS NOT NULL"))
@@ -104,10 +106,10 @@ class FeedRepositoryTest {
                 .isPositive();
 
         // Reloading is idempotent, and the identified horse is reused by the next race's field.
-        store.saveForm(open.id(), DAY, form);
+        forms.saveForm(open.id(), DAY, form);
         assertThat(db.count("SELECT count(*) FROM arion.horse")).isEqualTo(horses);
         // A form page from after a run can never leak that run into an earlier race.
-        store.saveForm(open.id(), LocalDate.of(2026, 1, 1), form);
+        forms.saveForm(open.id(), LocalDate.of(2026, 1, 1), form);
         assertThat(db.count("SELECT count(*) FROM arion.past_run WHERE run_date >= ?", DAY))
                 .isZero();
     }

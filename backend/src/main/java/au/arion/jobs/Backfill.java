@@ -1,6 +1,7 @@
 package au.arion.jobs;
 
 import au.arion.feed.FeedRepository;
+import au.arion.feed.FormRepository;
 import au.arion.feed.LadbrokesClient;
 import au.arion.selection.SelectionPipeline;
 import java.time.Duration;
@@ -29,6 +30,7 @@ class Backfill {
 
     private final LadbrokesClient client;
     private final FeedRepository feed;
+    private final FormRepository form;
     private final SelectionPipeline pipeline;
     private final JobRepository jobs;
     private final TaskExecutor executor;
@@ -37,12 +39,14 @@ class Backfill {
     Backfill(
             LadbrokesClient client,
             FeedRepository feed,
+            FormRepository form,
             SelectionPipeline pipeline,
             JobRepository jobs,
             @Qualifier("feedExecutor") TaskExecutor executor,
             @Value("${arion.backfill.days:0}") int days) {
         this.client = client;
         this.feed = feed;
+        this.form = form;
         this.pipeline = pipeline;
         this.jobs = jobs;
         this.executor = executor;
@@ -80,7 +84,7 @@ class Backfill {
                 var event = client.event(id);
                 feed.saveEvent(event);
                 if (event.status() != au.arion.feed.Feed.Status.FINAL) continue;
-                client.form(id).ifPresent(f -> feed.saveForm(id, day, f));
+                client.form(id).ifPresent(f -> form.saveForm(id, day, f));
                 pipeline.select(id, event.advertisedStart().minus(Duration.ofHours(1)), false);
                 assessed++;
             } catch (RuntimeException e) {

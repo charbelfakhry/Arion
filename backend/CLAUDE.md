@@ -18,14 +18,14 @@ DB tests (`FeedRepositoryTest`, `SelectionPipelineTest`, `EventStreamTest`, `Ale
 
 | Package | Owns |
 |---|---|
-| `feed` | Ladbrokes boundary: `LadbrokesClient` (the only HTTP to Ladbrokes, with a rate limit and retries), the pure `LadbrokesMapper` and `FormGuideMapper` (external JSON to `Feed` records), `FeedRepository` (transactional upserts), `FetchLogRepository` and `Cadence` (polling intervals) |
+| `feed` | Ladbrokes boundary: `LadbrokesClient` (the only HTTP to Ladbrokes, with a rate limit and retries), the pure `LadbrokesMapper` and `FormGuideMapper` (external JSON to `Feed` records), `FeedRepository` (meetings and race events) and `FormRepository` (the form guide: horse identity, past runs, records), both transactional, change-detecting upserts over the pure `FeedValues`, `FetchLogRepository` and `Cadence` (polling intervals) |
 | `analysis` | The pure selection engine: `Inputs`, `SpeedFigure`, `Classes`, `Rules`, `Rating`, `Market` and `Engine`. No Spring, no DB, no clock |
 | `selection` | `SelectionRepository` (load inputs at the cutoff, persist runs and selections, settle), `SelectionPipeline` (decide, consult the model, re-decide only if it is active) and `ModelClient` (ML service; feature `SCHEMA` shared with `ml/features.py`) |
 | `jobs` | Schedules: `RaceJobs` (the daily load, adaptive polling, selection at T−60), `Backfill` and `JobRepository` (due races, the job log) |
 | `events` | The event stream: `EventStream` (the one LISTEN reader of `domain_event`, gap-tolerant through `Sequencer`, resumable through `event_cursor`), `EventRepository` (all event SQL, including the stream's own connection), `LiveHub` and `StreamController` (SSE at `/api/v1/stream`, with Last-Event-ID replay) and `Retention` |
 | `alerts` | Client alerts: `AlertEngine` (an `EventSink` that turns events into blackbook and selection alerts), `AlertText` (pure wording, dedupe keys, the firming rule), `AlertRepository`, Web Push in `WebPush` (RFC 8291/8292 on the JDK), `PushRepository` and `PushSender`; the inbox in `InboxRepository` and `AlertController` |
 | `accounts` | `Security` (the filter chain), `AccountController` (sign-up, sign-in, profile), `PasswordLogin`, `Passwords` (Argon2id, bounded concurrency), `LoginThrottle`, `UserRepository` and the session principal `Account` |
-| `racing` | Race-day reads: `RaceRepository` (meetings, race card, selections, results as rows), `RacingMapper` (rows to documents, and the speed map from the engine's settling estimates) and `RaceController` |
+| `racing` | Race-day reads: `RaceDayRepository` (a day's meetings, selections and results) and `RaceCardRepository` (one race card in a snapshot), both returning `RaceRows`, `RacingMapper` (rows to documents, and the speed map from the engine's settling estimates) and `RaceController` |
 | `blackbook` | `BlackbookRepository` and `BlackbookController`: follow, edit, unfollow, prefix search |
 | `billing` | Stripe subscriptions, a leaf no feature imports: `BillingSettings` (on only when all three Stripe settings are set), `StripeClient` (the only HTTP to Stripe: form-encoded, idempotency keys, 10 s), the pure `StripeMapper` and `WebhookSignature`, `BillingRepository`, `BillingService` (Checkout, portal, webhook; the `AccountClosing` that cancels), `BillingController`, and `Entitlements`, the `PaidAccess` every paid read asks |
 | `admin` | `HealthRepository`, `AdminMapper` (including when Arion counts as degraded) and `AdminController` |
@@ -67,7 +67,7 @@ Put new code in the feature package it belongs to. Don't add `controller/`, `ser
 - `src/test/resources/db/invariants.sql` asserts constraints, triggers and grants as `arion_app`. Extend it with every schema change.
 
 **Data integrity rules for analysis.**
-- Inputs are what was knowable at the cutoff. Past runs are always `run_date < race day`. The loader and `FeedRepository.saveForm` both enforce this.
+- Inputs are what was knowable at the cutoff. Past runs are always `run_date < race day`. The loader and `FormRepository.saveForm` both enforce this.
 - Published selections are only ever made before the jump (`selection` is insert-only and unique per race and kind). Backfill assesses without publishing.
 - Form-guide content is licensed. Store figures and records, and never republish raw comments or form text.
 

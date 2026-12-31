@@ -39,12 +39,18 @@ import org.springframework.web.server.ResponseStatusException;
 class RaceController {
     static final ZoneId RACING = ZoneId.of("Australia/Sydney");
 
-    private final RaceRepository races;
+    private final RaceDayRepository days;
+    private final RaceCardRepository cards;
     private final SelectionRepository inputs;
     private final PaidAccess access;
 
-    RaceController(RaceRepository races, SelectionRepository inputs, PaidAccess access) {
-        this.races = races;
+    RaceController(
+            RaceDayRepository days,
+            RaceCardRepository cards,
+            SelectionRepository inputs,
+            PaidAccess access) {
+        this.days = days;
+        this.cards = cards;
         this.inputs = inputs;
         this.access = access;
     }
@@ -53,12 +59,12 @@ class RaceController {
     ResponseEntity<List<Meeting>> meetings(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
                     LocalDate date) {
-        return ok(RacingMapper.meetings(races.meetings(day(date))), 30);
+        return ok(RacingMapper.meetings(days.meetings(day(date))), 30);
     }
 
     @GetMapping("/races/{id}")
     ResponseEntity<Card> race(@PathVariable UUID id, @AuthenticationPrincipal Account me) {
-        var card = races.card(id, me.id()).orElseThrow(RaceController::notFound);
+        var card = cards.card(id, me.id()).orElseThrow(RaceController::notFound);
         return ok(RacingMapper.card(card, access.premium(me.id())), 5);
     }
 
@@ -75,14 +81,14 @@ class RaceController {
             @AuthenticationPrincipal Account me) {
         LocalDate day = day(date);
         boolean premium = access.premium(me.id());
-        return ok(RacingMapper.daySelections(day, races.selections(day), premium), 30);
+        return ok(RacingMapper.daySelections(day, days.selections(day), premium), 30);
     }
 
     @GetMapping("/results")
     ResponseEntity<List<RaceResult>> results(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
                     LocalDate date) {
-        return ok(RacingMapper.results(races.results(day(date))), 30);
+        return ok(RacingMapper.results(days.results(day(date))), 30);
     }
 
     /** Weak ETags on the read models only; never on the event stream, which must not buffer. */

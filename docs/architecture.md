@@ -109,7 +109,7 @@ flowchart TB
   B --> OUT
 ```
 
-- **No leakage.** Past runs are always before race day; the loader and `FeedRepository.saveForm` both enforce it. Published selections are made only before the jump: `selection` is insert-only and unique per race and kind.
+- **No leakage.** Past runs are always before race day; the loader and `FormRepository.saveForm` both enforce it. Published selections are made only before the jump: `selection` is insert-only and unique per race and kind.
 - **Earned trust.** A new model is registered in `shadow`: its scores are stored on each assessment but not blended. It becomes `active` only with at least 2,000 races and a held-out log-loss below the market's (`ml/train.py`). The admin page shows which model is live.
 - **The speed map agrees with the analysis.** `RacingMapper.speedMap` reads the engine's own `Rating.settle` and `Rating.pace`.
 
@@ -162,7 +162,7 @@ flowchart LR
   C -->|Jackson| RES[JSON response]
 ```
 
-- **Repositories** (`RaceRepository`, `BlackbookRepository`, `InboxRepository`, `HealthRepository`, …) are the only classes that run SQL. They return flat `*Row` records or domain records, never JSON.
+- **Repositories** (`RaceCardRepository`, `BlackbookRepository`, `InboxRepository`, `HealthRepository`, …) are the only classes that run SQL. They return flat `*Row` records or domain records, never JSON.
 - **DTOs** are records nested in `<Feature>Dto` (`RacingDto.Card`, `BlackbookDto.Entry`, `AlertDto.Item`, …). They are the wire contract with the Flutter models in `frontend/lib/data/`.
 - **Mappers** (`RacingMapper`, `BlackbookMapper`, `AlertMapper`, `AdminMapper`, `AccountMapper`) are pure static functions. They group child rows under their parents, compute summaries and URLs, and decide display rules such as when health is degraded. Unit tests cover them without a database.
 - **Feed mappers** (`LadbrokesMapper`, `FormGuideMapper`) do the same at the other edge: Ladbrokes JSON to `Feed` records. `StripeMapper` does it for Stripe.

@@ -7,6 +7,7 @@ import '../common/widgets.dart';
 import '../state/providers.dart';
 import '../style/tokens.dart';
 import 'analysis_panel.dart';
+import 'result_panel.dart';
 import 'follow_sheet.dart';
 import 'runner_row.dart';
 import 'speed_map.dart';

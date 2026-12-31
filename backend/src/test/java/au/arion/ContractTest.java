@@ -7,6 +7,7 @@ import au.arion.events.LiveHub;
 import au.arion.feed.Feed;
 import au.arion.feed.FeedRepository;
 import au.arion.feed.FormGuideMapper;
+import au.arion.feed.FormRepository;
 import au.arion.feed.LadbrokesMapper;
 import au.arion.selection.SelectionPipeline;
 import au.arion.selection.SelectionRepository;
@@ -48,6 +49,7 @@ class ContractTest {
 
     @Autowired ObjectMapper mapper;
     @Autowired FeedRepository feed;
+    @Autowired FormRepository form;
     @Autowired SelectionRepository selections;
     @Autowired SelectionPipeline pipeline;
 
@@ -95,7 +97,7 @@ class ContractTest {
                         """,
                         LocalDate.class,
                         race);
-        feed.saveForm(race, day, FormGuideMapper.page(fixture("form_page.html"), mapper));
+        form.saveForm(race, day, FormGuideMapper.page(fixture("form_page.html"), mapper));
         assertThat(pipeline.select(race, open.advertisedStart().minus(Duration.ofHours(1)), true))
                 .isPositive();
         UUID top =

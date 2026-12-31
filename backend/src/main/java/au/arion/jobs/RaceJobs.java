@@ -3,6 +3,7 @@ package au.arion.jobs;
 import au.arion.feed.Cadence;
 import au.arion.feed.Feed;
 import au.arion.feed.FeedRepository;
+import au.arion.feed.FormRepository;
 import au.arion.feed.LadbrokesClient;
 import au.arion.feed.LadbrokesMapper;
 import au.arion.selection.SelectionPipeline;
@@ -40,6 +41,7 @@ class RaceJobs {
 
     private final LadbrokesClient client;
     private final FeedRepository feed;
+    private final FormRepository form;
     private final SelectionRepository selections;
     private final SelectionPipeline pipeline;
     private final JobRepository jobs;
@@ -52,6 +54,7 @@ class RaceJobs {
     RaceJobs(
             LadbrokesClient client,
             FeedRepository feed,
+            FormRepository form,
             SelectionRepository selections,
             SelectionPipeline pipeline,
             JobRepository jobs,
@@ -60,6 +63,7 @@ class RaceJobs {
             @Value("${arion.jobs.selection-lead-minutes:60}") long leadMinutes) {
         this.client = client;
         this.feed = feed;
+        this.form = form;
         this.selections = selections;
         this.pipeline = pipeline;
         this.jobs = jobs;
@@ -92,7 +96,7 @@ class RaceJobs {
                 try {
                     feed.saveEvent(client.event(race.raceId()));
                     client.form(race.raceId())
-                            .ifPresent(f -> feed.saveForm(race.raceId(), race.day(), f));
+                            .ifPresent(f -> form.saveForm(race.raceId(), race.day(), f));
                 } catch (RuntimeException e) {
                     failed++;
                     log.warn("Daily load of race {} failed: {}", race.raceId(), e.getMessage());
@@ -163,7 +167,7 @@ class RaceJobs {
                 if (event.status() != Feed.Status.OPEN) continue;
                 jobs.dayWithoutForm(id)
                         .ifPresent(
-                                day -> client.form(id).ifPresent(f -> feed.saveForm(id, day, f)));
+                                day -> client.form(id).ifPresent(f -> form.saveForm(id, day, f)));
                 long run = pipeline.select(id, Instant.now(), true);
                 log.info("Assessed race {} (run {})", id, run);
             } catch (RuntimeException e) {

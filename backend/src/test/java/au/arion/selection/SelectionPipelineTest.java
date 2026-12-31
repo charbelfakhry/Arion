@@ -6,6 +6,7 @@ import au.arion.TestDatabase;
 import au.arion.feed.Feed;
 import au.arion.feed.FeedRepository;
 import au.arion.feed.FormGuideMapper;
+import au.arion.feed.FormRepository;
 import au.arion.feed.LadbrokesMapper;
 import java.io.IOException;
 import java.io.InputStream;
@@ -26,6 +27,7 @@ class SelectionPipelineTest {
     static final ObjectMapper MAPPER = JsonMapper.builder().build();
     TestDatabase db;
     FeedRepository feed;
+    FormRepository form;
     SelectionRepository store;
     SelectionPipeline pipeline;
     Feed.Event open;
@@ -43,12 +45,13 @@ class SelectionPipelineTest {
     void setUp() {
         db = TestDatabase.fresh();
         feed = new FeedRepository(db.app, db.tx);
+        form = new FormRepository(db.app, db.tx);
         store = new SelectionRepository(db.app, db.tx, MAPPER);
         pipeline = new SelectionPipeline(store, new ModelClient(MAPPER, "", "", 0.6));
         feed.saveMeetings(LadbrokesMapper.meetings(MAPPER.readTree(fixture("meetings.json"))));
         open = LadbrokesMapper.event(MAPPER.readTree(fixture("event_open.json")));
         feed.saveEvent(open);
-        feed.saveForm(
+        form.saveForm(
                 open.id(),
                 LocalDate.of(2026, 12, 30),
                 FormGuideMapper.page(fixture("form_page.html"), MAPPER));
