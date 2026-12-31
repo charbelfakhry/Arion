@@ -20,7 +20,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
@@ -57,13 +56,8 @@ public class PushSender {
     private final Map<String, Token> tokens = new ConcurrentHashMap<>();
 
     @Autowired
-    PushSender(
-            PushRepository store,
-            ObjectMapper mapper,
-            @Value("${arion.push.public-key:}") String publicKey,
-            @Value("${arion.push.private-key:}") String privateKey,
-            @Value("${arion.push.subject:}") String subject) {
-        this(store, mapper, vapid(publicKey, privateKey, subject), httpTransport());
+    PushSender(PushRepository store, ObjectMapper mapper, PushSettings settings) {
+        this(store, mapper, vapid(settings), httpTransport());
     }
 
     PushSender(
@@ -88,10 +82,10 @@ public class PushSender {
         if (vapid == null) log.info("web push is off: no VAPID keys configured");
     }
 
-    private static WebPush.Vapid vapid(String publicKey, String privateKey, String subject) {
-        if (publicKey.isBlank() && privateKey.isBlank()) return null;
+    private static WebPush.Vapid vapid(PushSettings s) {
+        if (!s.enabled()) return null;
         // Half a configuration is a mistake, not a choice: fail at startup.
-        return WebPush.vapid(publicKey, privateKey, subject);
+        return WebPush.vapid(s.publicKey(), s.privateKey(), s.subject());
     }
 
     private static Transport httpTransport() {

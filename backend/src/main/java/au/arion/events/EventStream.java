@@ -57,8 +57,8 @@ public class EventStream implements SmartLifecycle {
             @Value("${spring.datasource.username}") String user,
             @Value("${spring.datasource.password}") String password,
             List<EventSink> sinks,
-            @Value("${arion.events.enabled:true}") boolean enabled) {
-        this(() -> DriverManager.getConnection(url, user, password), sinks, enabled);
+            EventSettings settings) {
+        this(() -> DriverManager.getConnection(url, user, password), sinks, settings.enabled());
     }
 
     public EventStream(ConnectionSource source, List<EventSink> sinks, boolean enabled) {

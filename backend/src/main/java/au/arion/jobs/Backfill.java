@@ -10,7 +10,6 @@ import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.task.TaskExecutor;
@@ -43,14 +42,14 @@ class Backfill {
             SelectionPipeline pipeline,
             JobRepository jobs,
             @Qualifier("feedExecutor") TaskExecutor executor,
-            @Value("${arion.backfill.days:0}") int days) {
+            JobSettings settings) {
         this.client = client;
         this.feed = feed;
         this.form = form;
         this.pipeline = pipeline;
         this.jobs = jobs;
         this.executor = executor;
-        this.days = days;
+        this.days = settings.backfillDays();
     }
 
     @EventListener(ApplicationReadyEvent.class)

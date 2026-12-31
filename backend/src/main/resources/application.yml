@@ -54,6 +54,7 @@ server:
         http-only: true
         same-site: lax
         secure: ${ARION_SECURE_COOKIES:false}
+# Each block binds to that feature's *Settings record and is validated at startup.
 arion:
   accounts:
     open-registration: ${ARION_OPEN_REGISTRATION:true}
@@ -63,16 +64,17 @@ arion:
     key: ${ARION_LADBROKES_KEY:}
     form-enabled: ${ARION_FORM_SCRAPE:true}
     requests-per-second: ${ARION_FEED_RATE:4}
-    log-retention-days: 30
   jobs:
     enabled: ${ARION_JOBS:true}
     selection-lead-minutes: 60
     daily-cron: "0 0 5 * * *"
-  backfill:
-    days: ${ARION_BACKFILL_DAYS:0}
+    backfill-days: ${ARION_BACKFILL_DAYS:0}
   events:
     enabled: ${ARION_EVENTS:true}
+    # The nightly prune is housekeeping for the live schedule; it stops when the jobs do.
+    prune: ${ARION_JOBS:true}
     retention-days: 14
+    fetch-log-retention-days: 30
   push:
     # VAPID keys (unpadded base64url P-256). Both empty turns web push off.
     public-key: ${ARION_VAPID_PUBLIC:}

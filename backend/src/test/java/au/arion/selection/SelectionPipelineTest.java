@@ -47,7 +47,9 @@ class SelectionPipelineTest {
         feed = new FeedRepository(db.app, db.tx);
         form = new FormRepository(db.app, db.tx);
         store = new SelectionRepository(db.app, db.tx, MAPPER);
-        pipeline = new SelectionPipeline(store, new ModelClient(MAPPER, "", "", 0.6));
+        pipeline =
+                new SelectionPipeline(
+                        store, new ModelClient(MAPPER, new ModelSettings("", "", 0.6)));
         feed.saveMeetings(LadbrokesMapper.meetings(MAPPER.readTree(fixture("meetings.json"))));
         open = LadbrokesMapper.event(MAPPER.readTree(fixture("event_open.json")));
         feed.saveEvent(open);

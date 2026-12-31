@@ -61,7 +61,7 @@ class StripeClient {
         form.put("mode", "subscription");
         form.put("customer", customerId);
         form.put("client_reference_id", Long.toString(userId));
-        form.put("line_items[0][price]", settings.priceId());
+        form.put("line_items[0][price]", settings.price());
         form.put("line_items[0][quantity]", "1");
         form.put("subscription_data[metadata][user_id]", Long.toString(userId));
         form.put("allow_promotion_codes", "true");
@@ -89,7 +89,7 @@ class StripeClient {
     }
 
     StripeMapper.Plan plan() {
-        return StripeMapper.plan(send(get("/v1/prices/" + path(settings.priceId()))));
+        return StripeMapper.plan(send(get("/v1/prices/" + path(settings.price()))));
     }
 
     private HttpRequest get(String path) {

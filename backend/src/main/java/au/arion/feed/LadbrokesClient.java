@@ -15,7 +15,6 @@ import java.util.Optional;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
@@ -40,14 +39,7 @@ public class LadbrokesClient {
     private final String key;
     private final boolean formEnabled;
 
-    LadbrokesClient(
-            ObjectMapper mapper,
-            FetchLogRepository fetchLog,
-            @Value("${arion.feed.api}") String api,
-            @Value("${arion.feed.form}") String form,
-            @Value("${arion.feed.key:}") String key,
-            @Value("${arion.feed.form-enabled:true}") boolean formEnabled,
-            @Value("${arion.feed.requests-per-second:4}") double rate) {
+    LadbrokesClient(ObjectMapper mapper, FetchLogRepository fetchLog, FeedSettings settings) {
         this.http =
                 HttpClient.newBuilder()
                         .connectTimeout(Duration.ofSeconds(5))
@@ -55,11 +47,14 @@ public class LadbrokesClient {
                         .build();
         this.mapper = mapper;
         this.fetchLog = fetchLog;
-        this.limiter = new RateLimiter(rate, Math.max(1, (int) rate));
-        this.api = api.replaceAll("/+$", "");
-        this.form = form.replaceAll("/+$", "");
-        this.key = key;
-        this.formEnabled = formEnabled;
+        this.limiter =
+                new RateLimiter(
+                        settings.requestsPerSecond(),
+                        Math.max(1, (int) settings.requestsPerSecond()));
+        this.api = settings.api();
+        this.form = settings.form();
+        this.key = settings.key();
+        this.formEnabled = settings.formEnabled();
     }
 
     public List<Meeting> meetings(LocalDate from, LocalDate to) {

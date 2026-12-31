@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
@@ -49,15 +48,11 @@ public class ModelClient {
     private final HttpClient http =
             HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(1)).build();
 
-    ModelClient(
-            ObjectMapper mapper,
-            @Value("${arion.ml.url:}") String url,
-            @Value("${arion.ml.token:}") String token,
-            @Value("${arion.ml.weight:0.35}") double weight) {
+    ModelClient(ObjectMapper mapper, ModelSettings settings) {
         this.mapper = mapper;
-        this.url = url.replaceAll("/+$", "");
-        this.token = token;
-        this.weight = weight;
+        this.url = settings.url();
+        this.token = settings.token();
+        this.weight = settings.weight();
     }
 
     /** Blend weight given to an active model. */

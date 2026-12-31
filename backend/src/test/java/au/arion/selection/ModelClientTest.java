@@ -87,7 +87,7 @@ class ModelClientTest {
 
     @Test
     void withoutAUrlTheModelIsOff() {
-        var client = new ModelClient(MAPPER, "", "", 0.35);
+        var client = new ModelClient(MAPPER, new ModelSettings("", "", 0.35));
         assertThat(client.score(A, FIELD).mode()).isEqualTo("off");
     }
 }

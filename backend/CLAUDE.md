@@ -86,7 +86,7 @@ Put new code in the feature package it belongs to. Don't add `controller/`, `ser
 - A webhook is a hint: verify its signature, skip an event already in `stripe_event`, then fetch the subscription from Stripe and apply that. Never take status from the event body.
 - Stripe calls happen outside DB transactions and never on the event-stream thread.
 
-**Configuration.** Bind with `@Value("${...}")` against `application.yml`, which reads env vars with safe defaults. Secrets come only from env vars, and are never committed or logged.
+**Configuration.** Each feature's settings are one `@Validated @ConfigurationProperties` record named `<Feature>Settings` (`FeedSettings`, `JobSettings`, `EventSettings`, `PushSettings`, `ModelSettings`, `AccountSettings`, `BillingSettings`), bound from its `arion.<feature>` block in `application.yml`, which reads env vars with safe defaults. Put defaults on the record (`@DefaultValue`) and limits on its components (`@Min`, `@Pattern`, …), so a bad value stops startup instead of failing later; normalise (strip, trailing slashes) in the compact constructor. A feature reads only its own block. `ArchitectureTest` refuses `@Value("${arion.…}")`, and `SettingsTest` binds the shipped `application.yml` and the limits through Spring's binder. Secrets come only from env vars, and are never committed or logged: a record holding one overrides `toString` to mask it.
 
 ## Performance checklist
 

@@ -142,11 +142,16 @@ class EventStreamTest {
         db.app.update(
                 "INSERT INTO arion.event_cursor(consumer, event_id) VALUES ('stream', ?)", max - 2);
 
-        new Retention(new EventRepository(db.app), true, 14, 30).prune();
+        new Retention(new EventRepository(db.app), new EventSettings(true, true, 14, 30)).prune();
 
         assertThat(db.count("SELECT count(*) FROM arion.domain_event")).isEqualTo(3);
         assertThat(all).isGreaterThan(3);
-        assertThatThrownBy(() -> new Retention(new EventRepository(db.app), true, 1, 30).prune())
+        assertThatThrownBy(
+                        () ->
+                                new Retention(
+                                                new EventRepository(db.app),
+                                                new EventSettings(true, true, 1, 30))
+                                        .prune())
                 .hasMessageContaining("retention below 2 days");
     }
 }

@@ -21,7 +21,6 @@ import java.util.concurrent.RejectedExecutionException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.task.TaskExecutor;
@@ -59,8 +58,7 @@ class RaceJobs {
             SelectionPipeline pipeline,
             JobRepository jobs,
             @Qualifier("feedExecutor") TaskExecutor executor,
-            @Value("${arion.jobs.enabled:true}") boolean enabled,
-            @Value("${arion.jobs.selection-lead-minutes:60}") long leadMinutes) {
+            JobSettings settings) {
         this.client = client;
         this.feed = feed;
         this.form = form;
@@ -68,8 +66,8 @@ class RaceJobs {
         this.pipeline = pipeline;
         this.jobs = jobs;
         this.executor = executor;
-        this.enabled = enabled;
-        this.leadMinutes = leadMinutes;
+        this.enabled = settings.enabled();
+        this.leadMinutes = settings.selectionLeadMinutes();
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -77,7 +75,7 @@ class RaceJobs {
         if (enabled) executor.execute(this::daily);
     }
 
-    @Scheduled(cron = "${arion.jobs.daily-cron:0 0 5 * * *}", zone = "Australia/Sydney")
+    @Scheduled(cron = "${arion.jobs.daily-cron}", zone = "Australia/Sydney")
     void scheduledDaily() {
         if (enabled) daily();
     }

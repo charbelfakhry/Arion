@@ -11,7 +11,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import java.time.Duration;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -56,7 +55,7 @@ class AccountController {
             LoginThrottle throttle,
             AuthenticationManager authentication,
             SecurityContextRepository contexts,
-            @Value("${arion.accounts.open-registration:true}") boolean openRegistration,
+            AccountSettings settings,
             PaidAccess access,
             List<AccountClosing> closing) {
         this.users = users;
@@ -64,7 +63,7 @@ class AccountController {
         this.throttle = throttle;
         this.authentication = authentication;
         this.contexts = contexts;
-        this.openRegistration = openRegistration;
+        this.openRegistration = settings.openRegistration();
         this.access = access;
         this.closing = List.copyOf(closing);
     }

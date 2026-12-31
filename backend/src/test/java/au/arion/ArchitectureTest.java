@@ -109,6 +109,17 @@ class ArchitectureTest {
         assertThat(offenders).isEmpty();
     }
 
+    /**
+     * Arion's settings bind to validated {@code *Settings} records, never one {@code @Value} at a
+     * time.
+     */
+    @Test
+    void settingsAreTypedRecords() throws IOException {
+        var offenders =
+                sources().stream().filter(p -> read(p).contains("@Value(\"${arion.")).toList();
+        assertThat(offenders).isEmpty();
+    }
+
     @Test
     void featuresUseOnlyThePackagesTheyAreAllowed() throws IOException {
         var offenders = new ArrayList<String>();
