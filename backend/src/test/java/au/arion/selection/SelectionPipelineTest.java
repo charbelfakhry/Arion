@@ -242,6 +242,8 @@ class SelectionPipelineTest {
         var report = backtest.run(day, day);
 
         assertThat(report.races()).isEqualTo(1);
+        assertThat(report.firstRaceDay()).isEqualTo(day);
+        assertThat(report.lastRaceDay()).isEqualTo(day);
         assertThat(report.all().bets()).isEqualTo(settled);
         assertThat(report.all().units()).isCloseTo(units.doubleValue(), within(1e-6));
         assertThat(report.favourite().bets()).isEqualTo(1);

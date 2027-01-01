@@ -4,9 +4,11 @@
 # what backfill and training need so history survives between runs.
 #   dev       build, then run with the live Ladbrokes schedule (serves frontend/build/web if built)
 #   test      SQL invariants, every Java test including the DB tests, and a dump/restore check
-#   backfill  run with history backfill: ARION_BACKFILL_DAYS (default 30) past race days
+#   backfill  run with history backfill: ARION_BACKFILL_DAYS (default and most 14) past race days;
+#             Ladbrokes keeps two weeks, so rerun it within two weeks to keep a record without gaps
 #   backtest  replay the selection engine over the kept cluster's finished races, as each stood an
-#             hour out, and report how its picks did: ARION_BACKTEST_DAYS (default 180) past days;
+#             hour out, and report how its picks did: ARION_BACKTEST_DAYS (default 180) past days
+#             (the report says which of them the cluster actually holds);
 #             the report goes to $ARION_DATA_DIR/backtest.json. Fetches nothing: backfill first
 #   train     fit the race model on the kept cluster's settled assessments and register it
 #   role      role EMAIL USER|ADMIN on the kept cluster: the only way to make an administrator
@@ -188,7 +190,7 @@ if [[ ${ARION_SKIP_BUILD:-0} != 1 ]]; then
   fi
 fi
 if [[ $mode == backfill ]]; then
-  export ARION_BACKFILL_DAYS=${ARION_BACKFILL_DAYS:-30}
+  export ARION_BACKFILL_DAYS=${ARION_BACKFILL_DAYS:-14}
 fi
 if [[ $mode == backtest ]]; then
   # A batch run over stored data: no schedule, no stream, no model, no fixed port; exits when done.

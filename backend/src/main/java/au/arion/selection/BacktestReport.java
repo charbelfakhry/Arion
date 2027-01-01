@@ -13,10 +13,16 @@ import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** A backtest's results, aggregated. Pure: the bets in, the report out. */
+/**
+ * A backtest's results, aggregated. Pure: the bets in, the report out. {@code from} and {@code to}
+ * are the days asked for; {@code firstRaceDay} and {@code lastRaceDay} the days the database
+ * actually had races for (null when it had none), which is what the figures cover.
+ */
 public record BacktestReport(
         LocalDate from,
         LocalDate to,
+        LocalDate firstRaceDay,
+        LocalDate lastRaceDay,
         long leadMinutes,
         int races,
         int racesWithPicks,
@@ -55,11 +61,14 @@ public record BacktestReport(
             Double roi,
             Double averageWinPrice) {}
 
+    /**
+     * @param raceDays the day of every race replayed, one entry per race
+     */
     static BacktestReport of(
             LocalDate from,
             LocalDate to,
             long leadMinutes,
-            int races,
+            List<LocalDate> raceDays,
             int racesWithPicks,
             List<Bet> picks,
             List<Bet> favourites) {
@@ -67,8 +76,10 @@ public record BacktestReport(
         return new BacktestReport(
                 from,
                 to,
+                raceDays.stream().min(LocalDate::compareTo).orElse(null),
+                raceDays.stream().max(LocalDate::compareTo).orElse(null),
                 leadMinutes,
-                races,
+                raceDays.size(),
                 racesWithPicks,
                 unpriced,
                 line("all", picks),
@@ -125,13 +136,12 @@ public record BacktestReport(
     /** The report as the log shows it. */
     String text() {
         var s = new StringBuilder();
+        s.append(coverage()).append(System.lineSeparator());
         s.append(
                 String.format(
                         Locale.ROOT,
-                        "Backtest %s to %s, picks at %d min before the jump: %d races, %d with"
-                                + " picks, %d picks without a price at the cutoff (void)%n",
-                        from,
-                        to,
+                        "Picks at %d min before the jump: %d races, %d with picks, %d picks"
+                                + " without a price at the cutoff (void)%n",
                         leadMinutes,
                         races,
                         racesWithPicks,
@@ -143,6 +153,20 @@ public record BacktestReport(
         byConfidence.forEach(l -> s.append(row(l)));
         byMonth.forEach(l -> s.append(row(l)));
         return s.toString();
+    }
+
+    /** What the figures cover, and how that differs from what was asked for. */
+    String coverage() {
+        if (firstRaceDay == null) {
+            return "Backtest: no finished races with form in the database from %s to %s"
+                    .formatted(from, to);
+        }
+        String covered = "Backtest of races from %s to %s".formatted(firstRaceDay, lastRaceDay);
+        if (firstRaceDay.equals(from) && lastRaceDay.equals(to)) return covered;
+        return covered
+                + " (asked for %s to %s; the database has no finished races with form outside"
+                        .formatted(from, to)
+                + " those days)";
     }
 
     private static String header() {

@@ -30,7 +30,7 @@ The design, with diagrams of the data flow, engine, events, schema and security,
 4. **Learn** (`ml`):
    - Backfill assesses past race days without publishing, which builds a training set from what was knowable at each cutoff plus the final result.
    - A conditional-logit model is fitted over each field. It learns how far to trust the market and the form rules, and what both miss.
-   - It is registered in **shadow** (scores recorded, never blended). It becomes **active** only with 2,000+ races and lower held-out log-loss than the market.
+   - It is registered in **shadow** (scores recorded, never blended). It becomes **active** only with 2,000+ races and lower held-out log-loss than the market. Ladbrokes serves only two weeks of history (about 45 races a day), so those races are recorded over six to seven weeks: by the running app, or by a backfill rerun within every two weeks.
 5. **Deliver** (`events`, `alerts`):
    - One listener reads the trigger-written events in commit order and resumes where it stopped after a restart.
    - Clients follow races live over server-sent events (`/api/v1/stream?races=…`): prices, scratchings, status, results and selections. A dropped connection resumes from Last-Event-ID.
@@ -84,7 +84,7 @@ export PG_BIN=/path/to/postgresql/bin
 ./scripts/local.sh check      # everything CI runs: formatting, test, ML tests, Flutter checks and build, shellcheck
 ./scripts/local.sh dev        # live schedule on a throwaway database, http://127.0.0.1:8180 (rebuilds the web app when it changed)
 export ARION_DATA_DIR=$HOME/.arion   # keep the cluster between runs
-ARION_BACKFILL_DAYS=60 ./scripts/local.sh backfill
+./scripts/local.sh backfill   # the last 14 days: all Ladbrokes serves, so rerun within two weeks to keep history unbroken
 ./scripts/local.sh backtest   # replay the engine over the kept races as each stood an hour out; writes $ARION_DATA_DIR/backtest.json
 ./scripts/local.sh train      # fit and register the model; dev and backfill start its service
 ./scripts/local.sh role you@example.com ADMIN   # make an administrator on the kept cluster

@@ -91,13 +91,39 @@ class BacktestReportTest {
         assertThat(line.roi()).isEqualTo(0.6667);
         assertThat(line.averageWinPrice()).isEqualTo(5.0);
 
-        var report = BacktestReport.of(DAY, DAY, 60, 4, 3, bets, List.of());
+        var report =
+                BacktestReport.of(DAY, DAY, 60, List.of(DAY, DAY, DAY, DAY), 3, bets, List.of());
         assertThat(report.unpricedPicks()).isEqualTo(1);
         assertThat(report.byMonth())
                 .extracting(BacktestReport.Line::group)
                 .containsExactly("2026-07");
         assertThat(report.favourite().roi()).isNull();
-        assertThat(report.text()).contains("Backtest 2026-07-04 to 2026-07-04", "top", "66.7%");
+        assertThat(report.text())
+                .contains("Backtest of races from 2026-07-04 to 2026-07-04\n", "top", "66.7%")
+                .doesNotContain("asked for");
+    }
+
+    @Test
+    void theReportSaysWhichDaysItCoversWhenThatIsLessThanAskedFor() {
+        var asked = LocalDate.of(2026, 1, 1);
+        var report =
+                BacktestReport.of(
+                        asked, DAY, 60, List.of(DAY, DAY.minusDays(3)), 1, List.of(), List.of());
+        assertThat(report.firstRaceDay()).isEqualTo(DAY.minusDays(3));
+        assertThat(report.lastRaceDay()).isEqualTo(DAY);
+        assertThat(report.coverage())
+                .isEqualTo(
+                        "Backtest of races from 2026-07-01 to 2026-07-04 (asked for 2026-01-01 to"
+                                + " 2026-07-04; the database has no finished races with form"
+                                + " outside those days)");
+
+        var empty = BacktestReport.of(asked, DAY, 60, List.of(), 0, List.of(), List.of());
+        assertThat(empty.races()).isZero();
+        assertThat(empty.firstRaceDay()).isNull();
+        assertThat(empty.coverage())
+                .isEqualTo(
+                        "Backtest: no finished races with form in the database from 2026-01-01"
+                                + " to 2026-07-04");
     }
 
     private static Bet bet(

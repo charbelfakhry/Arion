@@ -153,6 +153,7 @@ class SettingsTest {
                 new Bad[] {
                     new Bad("arion.jobs.selection-lead-minutes", "1", JobSettings.class),
                     new Bad("arion.jobs.backfill-days", "-1", JobSettings.class),
+                    new Bad("arion.jobs.backfill-days", "15", JobSettings.class),
                     new Bad("arion.events.retention-days", "1", EventSettings.class),
                     new Bad("arion.events.fetch-log-retention-days", "0", EventSettings.class),
                     new Bad("arion.ml.weight", "1.5", ModelSettings.class),

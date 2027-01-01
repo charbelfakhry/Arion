@@ -80,12 +80,14 @@ public class Backtest {
         var picks = new ArrayList<Bet>();
         var favourites = new ArrayList<Bet>();
         var races = store.finishedRaces(from, to);
+        var raceDays = new ArrayList<LocalDate>();
         int withPicks = 0;
         for (var r : races) {
             UUID id = r.id();
             var finish = store.finish(id).orElse(null);
             var atCutoff = store.load(id, r.start().minus(lead)).orElse(null);
             if (finish == null || atCutoff == null) continue;
+            raceDays.add(atCutoff.date());
             int places = store.placesPaid(id, atCutoff.active().size());
             var decision = Engine.decide(atCutoff, null, places, Engine.Settings.DEFAULT);
             if (!decision.picks().isEmpty()) withPicks++;
@@ -112,7 +114,7 @@ public class Backtest {
                                                     finish)));
         }
         return BacktestReport.of(
-                from, to, settings.leadMinutes(), races.size(), withPicks, picks, favourites);
+                from, to, settings.leadMinutes(), raceDays, withPicks, picks, favourites);
     }
 
     /** The shortest-priced runner still in the field at the cutoff. */

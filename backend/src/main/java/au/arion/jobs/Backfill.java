@@ -18,8 +18,11 @@ import org.springframework.stereotype.Component;
 /**
  * Builds training history: walks back over finished race days, loading each race with its form,
  * result and the bookmaker's price history, and assesses it at the usual cutoff without publishing.
- * Resumable: a finished day is recorded in job_run and skipped next time. Nothing after the cutoff
- * leaks in: form is cut at race day, and prices and scratchings are those known at the cutoff.
+ * Resumable: a finished day is recorded in job_run and skipped next time. Ladbrokes serves only the
+ * last two weeks ({@link JobSettings#LADBROKES_HISTORY_DAYS}), so a longer record is built by
+ * running it again within two weeks; each run fills in only the days not yet done. Nothing after
+ * the cutoff leaks in: form is cut at race day, and prices and scratchings are those known at the
+ * cutoff.
  */
 @Component
 class Backfill {
